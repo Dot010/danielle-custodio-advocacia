@@ -143,3 +143,9 @@ test("card SOS BAN leva ao guia", async ({ page }) => {
   await expect(card).toHaveAttribute("rel", /noopener/);
   await expect(card).toContainText("Abrir guia");
 });
+
+test("e-mail de contato é o que existe", async ({ page }) => {
+  await entrar(page);
+  await expect(page.locator("#contato")).toContainText("advdaniellecustodio@gmail.com");
+  await expect(page.locator("body")).not.toContainText("contato@daniellecustodio");
+});

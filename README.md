@@ -111,7 +111,7 @@ O endereço do site também aparece em `index.html` (canonical e prévia de link
 ## Pendências
 
 - [ ] Política de privacidade: revisão e aprovação da Dra. Danielle. Depois, remover o aviso de rascunho no topo da página.
-- [ ] Confirmar que o e-mail `contato@daniellecustodio.com.br` existe e recebe mensagens.
+- [ ] E-mail com o domínio (ex.: `contato@daniellecustodio.com.br`): por enquanto o site usa `advdaniellecustodio@gmail.com`.
 - [ ] Ligar o domínio `daniellecustodio.com.br` na hospedagem.
 - [ ] Revisão dos textos pela Dra. Danielle (regras de publicidade da OAB).
 - [ ] Seção de artigos.

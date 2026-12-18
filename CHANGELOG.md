@@ -2,6 +2,11 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.4.1] - 2026-12-18
+
+### Corrigido
+- E-mail de contato trocado para `advdaniellecustodio@gmail.com` (o endereço com o domínio ainda não existe).
+
 ## [1.4.0] - 2026-12-18
 
 ### Adicionado
