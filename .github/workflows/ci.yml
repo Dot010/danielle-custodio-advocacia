@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validar-html:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Valida o HTML
+        run: npx --yes html-validate@9 index.html
+      - name: Confere o JSON da Vercel
+        run: node -e "JSON.parse(require('fs').readFileSync('vercel.json','utf8'))"
