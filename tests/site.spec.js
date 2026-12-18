@@ -1,5 +1,13 @@
 // @ts-check
 const { test, expect } = require("@playwright/test");
+// A tela PRESS START cobre a página por ~1 s; nos testes do site, pula a introdução.
+async function entrar(page, caminho = "/") {
+  await page.goto(caminho);
+  const pular = page.getByRole("button", { name: "Pular introdução" });
+  if (await pular.count()) await pular.click();
+  await page.locator("#press-start").waitFor({ state: "detached" });
+}
+
 
 test.beforeEach(async ({ page }) => {
   // Fontes do Google não são necessárias para os testes.
@@ -9,14 +17,14 @@ test.beforeEach(async ({ page }) => {
 test("abre sem erros de JavaScript", async ({ page }) => {
   const erros = [];
   page.on("pageerror", (e) => erros.push(e.message));
-  await page.goto("/");
+  await entrar(page);
   await expect(page).toHaveTitle(/Danielle Custodio Advocacia/);
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   expect(erros).toEqual([]);
 });
 
 test("todas as imagens carregam", async ({ page }) => {
-  await page.goto("/");
+  await entrar(page);
   const imagens = page.locator("img");
   const total = await imagens.count();
   expect(total).toBeGreaterThan(0);
@@ -30,7 +38,7 @@ test("todas as imagens carregam", async ({ page }) => {
 });
 
 test("todas as seções do menu existem", async ({ page }) => {
-  await page.goto("/");
+  await entrar(page);
   for (const id of ["inicio", "sobre", "areas", "metodo", "duvidas", "conteudo", "contato"]) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
@@ -38,7 +46,7 @@ test("todas as seções do menu existem", async ({ page }) => {
 
 test("formulário abre o WhatsApp com a mensagem pronta", async ({ page, context }) => {
   const requisicoes = [];
-  await page.goto("/");
+  await entrar(page);
   page.on("request", (r) => requisicoes.push(r.url()));
 
   await page.fill("#f-nome", "Maria Teste");
@@ -71,7 +79,7 @@ test("formulário abre o WhatsApp com a mensagem pronta", async ({ page, context
 });
 
 test("nome é obrigatório antes de enviar", async ({ page, context }) => {
-  await page.goto("/");
+  await entrar(page);
   let abriu = false;
   context.on("page", () => (abriu = true));
   await page.click("#msgform button[type=submit]");
@@ -81,7 +89,7 @@ test("nome é obrigatório antes de enviar", async ({ page, context }) => {
 });
 
 test("botão flutuante de WhatsApp aparece e leva ao número certo", async ({ page }) => {
-  await page.goto("/");
+  await entrar(page);
   const botao = page.getByRole("link", { name: "Conversar com a Dra. Danielle pelo WhatsApp" });
   await expect(botao).toBeVisible();
   await expect(botao).toHaveAttribute("href", /^https:\/\/wa\.me\/555592090211\?text=/);
@@ -90,7 +98,7 @@ test("botão flutuante de WhatsApp aparece e leva ao número certo", async ({ pa
 });
 
 test("prévia de link usa endereços completos", async ({ page }) => {
-  await page.goto("/");
+  await entrar(page);
   for (const prop of ["og:image", "og:url"]) {
     await expect(page.locator(`meta[property="${prop}"]`)).toHaveAttribute("content", /^https:\/\//);
   }
@@ -99,21 +107,21 @@ test("prévia de link usa endereços completos", async ({ page }) => {
 });
 
 test("checklist conta os itens marcados", async ({ page }) => {
-  await page.goto("/");
+  await entrar(page);
   await expect(page.locator("#count")).toHaveText("0 de 6");
   await page.locator("#slots input").first().check({ force: true });
   await expect(page.locator("#count")).toHaveText("1 de 6");
 });
 
 test("links de contato apontam para os perfis certos", async ({ page }) => {
-  await page.goto("/");
+  await entrar(page);
   await expect(page.locator('a[href="https://wa.me/555592090211"]').first()).toBeAttached();
   await expect(page.locator('a[href="https://instagram.com/daniellecustodio.adv"]').first()).toBeAttached();
   await expect(page.locator('a[href^="https://www.tiktok.com/@daniellecustodio.adv"]').first()).toBeAttached();
 });
 
 test("links externos abrem com segurança", async ({ page }) => {
-  await page.goto("/");
+  await entrar(page);
   const inseguros = await page.$$eval('a[target="_blank"]', (as) =>
     as.filter((a) => !/noopener/.test(a.rel)).map((a) => a.href)
   );
@@ -121,7 +129,7 @@ test("links externos abrem com segurança", async ({ page }) => {
 });
 
 test("não tem rolagem para o lado", async ({ page }) => {
-  await page.goto("/");
+  await entrar(page);
   const sobra = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth
   );
@@ -129,7 +137,7 @@ test("não tem rolagem para o lado", async ({ page }) => {
 });
 
 test("card SOS BAN leva ao guia", async ({ page }) => {
-  await page.goto("/");
+  await entrar(page);
   const card = page.locator("a.ban-card");
   await expect(card).toHaveAttribute("href", "https://claude.ai/artifact/N1AiSCKA6TaiQVned4z3Bi");
   await expect(card).toHaveAttribute("rel", /noopener/);

@@ -2,6 +2,18 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.4.0] - 2026-12-18
+
+### Adicionado
+- Tela de introdução "PRESS START" a cada visita: logo, barra de carregamento em pixel e cerca de 1 segundo de duração, com botão "Pular introdução" e tecla Esc. Se o JavaScript falhar, ela some sozinha.
+- Entrada suave dos cards das áreas, dos posts do Instagram e dos títulos ao rolar a página.
+- Barra de HP no checklist de documentos, em blocos, no estilo de jogo.
+- Testes das animações: introdução, botão de pular, entrada ao rolar, barra de HP, "reduzir movimento" e funcionamento sem JavaScript.
+- Teste de acessibilidade da tela de introdução.
+
+### Acessibilidade
+- Com "reduzir movimento" ligado no aparelho, a introdução não aparece e o conteúdo já vem pronto.
+
 ## [1.3.1] - 2026-12-18
 
 ### Corrigido

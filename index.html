@@ -25,6 +25,7 @@
 <link rel="preload" href="assets/fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fontes.css">
 <link rel="stylesheet" href="assets/css/estilo.css">
+<link rel="stylesheet" href="assets/css/animacoes.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -73,6 +74,12 @@
 </script>
 </head>
 <body>
+<div class="press-start" id="press-start">
+  <img src="assets/img/logo.png" alt="" width="150" height="106">
+  <div class="ps-barra" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ps-texto" aria-hidden="true">PRESS START</div>
+  <button class="ps-pular" type="button">Pular introdução</button>
+</div>
 
 <header class="top">
   <div class="wrap">
@@ -324,4 +331,5 @@
   <span>WhatsApp</span>
 </a>
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/animacoes.js" defer></script>
 </body></html>

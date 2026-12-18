@@ -41,8 +41,10 @@ HTML puro foi uma escolha: é uma página institucional que muda pouco, então u
 ├── assets/
 │   ├── css/estilo.css      # estilos (cores nas variáveis do :root)
 │   ├── css/fontes.css      # fontes hospedadas no próprio site
+│   ├── css/animacoes.css   # introdução PRESS START, entrada ao rolar e barra de HP
 │   ├── fonts/              # arquivos das fontes (licença SIL OFL)
 │   ├── js/site.js          # checklist e envio da mensagem pelo WhatsApp
+│   ├── js/animacoes.js     # controla a introdução e a entrada ao rolar
 │   └── img/                # fotos, logos, ícones e imagem de prévia
 ├── tests/                  # testes automáticos (Playwright + axe)
 ├── lighthouserc.json       # metas do Lighthouse
@@ -78,6 +80,14 @@ A cada push e pull request, o GitHub Actions roda três jobs:
 - **Lighthouse**: mede as notas e reprova se caírem.
 
 O Dependabot abre atualizações das dependências de teste e das actions.
+
+## Animações
+
+- **PRESS START:** a cada visita, uma tela com o logo e uma barra de carregamento em pixel por cerca de 1 segundo. Pode ser pulada pelo botão ou pela tecla Esc. A marcação dela está no topo do `index.html`; se o JavaScript falhar, o CSS a esconde sozinho.
+- **Ao rolar:** cards, posts e títulos surgem suavemente, um depois do outro.
+- **Barra de HP:** o progresso do checklist aparece como uma barra de vida.
+
+Quem ativou "reduzir movimento" no aparelho não vê a introdução nem as animações.
 
 ## Privacidade
 

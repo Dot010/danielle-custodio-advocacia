@@ -1,0 +1,33 @@
+/* ===== Animações do site =====
+   Tela PRESS START na entrada, entrada suave ao rolar e barra de HP no checklist.
+   Quem ativou "reduzir movimento" no aparelho vê tudo pronto, sem animação. */
+
+/* --- Tela PRESS START (a cada visita, ~1 s, com botão de pular) --- */
+.press-start { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 22px; background: var(--fundo); color: var(--creme);
+  /* Garantia: se o JavaScript falhar, a tela some sozinha. */
+  animation: ps-sumir .35s 2.2s forwards; }
+.press-start.saindo { opacity: 0; pointer-events: none; transition: opacity .35s; }
+@keyframes ps-sumir { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.press-start img { width: 150px; height: auto; }
+.ps-barra { width: 220px; height: 14px; border: 2px solid var(--ambar); padding: 2px; display: flex; gap: 2px; }
+.ps-barra i { flex: 1; background: var(--ambar); opacity: 0; }
+.ps-barra i.on { opacity: 1; }
+.ps-texto { font-family: var(--pixel); font-size: 18px; letter-spacing: .12em; color: var(--ambar); animation: ps-piscar .9s steps(1) infinite; }
+@keyframes ps-piscar { 50% { opacity: 0; } }
+.ps-pular { position: absolute; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); font-family: var(--pixel); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; background: none; color: var(--texto-suave); border: 1px solid currentColor; border-radius: 6px; padding: 10px 16px; min-height: 44px; cursor: pointer; }
+.ps-pular:hover, .ps-pular:focus-visible { color: var(--ambar); }
+
+/* --- Entrada suave ao rolar (a classe .revelar é posta pelo JavaScript) --- */
+.revelar { opacity: 0; transform: translateY(18px); }
+.revelar.visivel { opacity: 1; transform: none; transition: opacity .5s ease-out, transform .5s cubic-bezier(.2, .7, .2, 1); }
+
+/* --- Barra de HP no checklist --- */
+.progresso .trilho { height: 14px; border-radius: 0; border: 2px solid var(--fundo); padding: 2px; background: var(--creme); }
+.progresso .trilho i { background: repeating-linear-gradient(90deg, var(--verde) 0 14px, transparent 14px 17px); transition: width .4s steps(6); }
+.progresso #count::before { content: "HP "; font-family: var(--pixel); color: var(--vermelho); }
+
+@media (prefers-reduced-motion: reduce) {
+  .press-start { display: none; }
+  .revelar, .revelar.visivel { opacity: 1; transform: none; transition: none; }
+  .progresso .trilho i { transition: none; }
+}
