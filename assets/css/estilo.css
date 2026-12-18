@@ -339,3 +339,7 @@ footer .direitos a { color: inherit; }
 
 /* Etiqueta do topo sobre fundo escuro: dourado claro para contraste (WCAG AA) */
 .hero .kicker { color: var(--ambar); }
+
+/* Link de um card de área para a página do assunto */
+.area-link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-family: var(--pixel); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ambar-escuro); text-decoration: none; }
+.area-link:hover, .area-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }

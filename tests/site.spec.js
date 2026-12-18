@@ -158,3 +158,12 @@ test("e-mail de contato é o que existe", async ({ page }) => {
   await expect(page.locator("#contato")).toContainText("advdaniellecustodio@gmail.com");
   await expect(page.locator("body")).not.toContainText("contato@daniellecustodio");
 });
+
+test("card Criadores e streamers leva ao guia do criador", async ({ page }) => {
+  await entrar(page);
+  const link = page.getByRole("link", { name: /Ver o guia do criador/ });
+  await expect(link).toBeVisible();
+  await link.click();
+  await expect(page).toHaveURL(/\/criador-de-conteudo$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("O mínimo de direito");
+});

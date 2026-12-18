@@ -36,7 +36,7 @@ HTML puro foi uma escolha: é uma página institucional que muda pouco, então u
 | Endereço | Página | Para quê |
 | --- | --- | --- |
 | `/fui-banido` | Fui banido, e agora? | Quem teve conta de jogo ou rede social banida. O card "SOS BAN" do site leva para cá. |
-| `/criador-de-conteudo` | Guia jurídico do criador | Streamers, youtubers, cosplayers e outros criadores. |
+| `/criador-de-conteudo` | Guia jurídico do criador | Streamers, youtubers, cosplayers e outros criadores. O card "Criadores e streamers" do site leva para cá. |
 
 As duas servem de destino para anúncios (Google Ads) e têm botões de WhatsApp com mensagem pronta para cada assunto.
 
