@@ -14,7 +14,7 @@
   --coral: #fc5f5c;
   --vermelho: #c9352f;
   --ambar: #fda62d;
-  --ambar-escuro: #a8650a;
+  --ambar-escuro: #a16009; /* era #a8650a: ajustado para contraste mínimo 4,5:1 (WCAG AA) */
   --lilas: #9d86e0;
   --lilas-escuro: #5e46a8;
   --verde: #2f8a4f;
@@ -321,3 +321,21 @@ footer .m { font-family: var(--mao); font-size: 26px; color: var(--ambar); }
 @media (prefers-reduced-motion: reduce) { .wa-flutuante { transition: none; } .wa-flutuante:hover { transform: none; } }
 /* Espaço para o botão flutuante não cobrir o rodapé */
 footer { padding-bottom: 92px; }
+
+/* Página 404 */
+.pagina-404 .wrap { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); align-content: center; }
+.pagina-404 h1 { font-size: clamp(30px, 4vw, 48px); }
+.acoes-404 { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* Páginas de texto (política de privacidade) */
+.texto-legal h1 { font-size: clamp(30px, 4vw, 44px); }
+.legal { max-width: 72ch; display: grid; gap: 14px; }
+.legal h2 { font-size: 22px; margin-top: 18px; }
+.legal p, .legal li { color: var(--texto-suave-claro); }
+.legal ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.legal a:not(.btn) { color: var(--lilas-escuro); }
+.aviso-rascunho { background: #fff4e0; border: 2px dashed var(--ambar-escuro); border-radius: var(--radius-cartao); padding: 14px 18px; font-size: 14.5px; }
+footer .direitos a { color: inherit; }
+
+/* Etiqueta do topo sobre fundo escuro: dourado claro para contraste (WCAG AA) */
+.hero .kicker { color: var(--ambar); }

@@ -2,6 +2,22 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.3.0] - 2026-12-18
+
+### Adicionado
+- Testes de acessibilidade com axe (WCAG 2.1 AA) nas três páginas.
+- Lighthouse no CI, com nota mínima de 90 em velocidade e 95 em acessibilidade, boas práticas e SEO.
+- Dados estruturados (Schema.org `LegalService`) para a busca do Google.
+- Página 404 no visual do site, com botões para o início e para o WhatsApp.
+- Política de privacidade (rascunho para revisão), com link no rodapé.
+- Dependabot para as dependências de teste e as actions.
+- Teste que confere o destino do card "SOS BAN" (guia externo).
+
+### Alterado
+- Fontes hospedadas no próprio site em vez do Google Fonts: mais rápido e sem enviar o IP dos visitantes ao Google.
+- Removidas três famílias de fonte que não apareciam na página (Pixelify Sans, Caveat, Tinos). As fontes do visual continuam as mesmas.
+- Dourado escuro ajustado de `#a8650a` para `#a16009`, e etiqueta do topo em dourado claro, para atingir o contraste mínimo de acessibilidade.
+
 ## [1.2.0] - 2026-12-18
 
 ### Adicionado

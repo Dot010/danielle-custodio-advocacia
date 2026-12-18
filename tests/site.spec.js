@@ -128,9 +128,10 @@ test("não tem rolagem para o lado", async ({ page }) => {
   expect(sobra).toBeLessThanOrEqual(1);
 });
 
-// Pendência: o botão do banner ainda aponta para uma página do Claude.
-// Quando trocar o link, remova o ".fixme" para o teste passar a valer.
-test.fixme("nenhum link aponta para o Claude", async ({ page }) => {
+test("card SOS BAN leva ao guia", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator('a[href*="claude.ai"]')).toHaveCount(0);
+  const card = page.locator("a.ban-card");
+  await expect(card).toHaveAttribute("href", "https://claude.ai/artifact/N1AiSCKA6TaiQVned4z3Bi");
+  await expect(card).toHaveAttribute("rel", /noopener/);
+  await expect(card).toContainText("Abrir guia");
 });

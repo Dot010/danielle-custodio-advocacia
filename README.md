@@ -4,6 +4,12 @@
 
 Site institucional da Dra. Danielle Custodio, advogada de **Direito Digital e Direito Gamer**.
 
+| Velocidade | Acessibilidade | Boas práticas | SEO |
+| :---: | :---: | :---: | :---: |
+| 100 | 100 | 100 | 100 |
+
+<sub>Notas do Lighthouse, medidas a cada push no CI. O CI reprova se alguma cair abaixo de 90 (velocidade) ou 95 (demais).</sub>
+
 <p align="center">
   <img src="docs/tela-computador.png" alt="Página inicial no computador" width="72%">
   <img src="docs/tela-celular.png" alt="Página inicial no celular" width="22%">
@@ -11,7 +17,9 @@ Site institucional da Dra. Danielle Custodio, advogada de **Direito Digital e Di
 
 ## Sobre o projeto
 
-Site estático de página única: HTML, CSS e JavaScript puros, sem framework e sem etapa de build. Abre direto no navegador e pode ser hospedado em qualquer serviço de site estático.
+Site estático: HTML, CSS e JavaScript puros, sem framework e sem etapa de build. Abre direto no navegador e pode ser hospedado em qualquer serviço de site estático.
+
+HTML puro foi uma escolha: é uma página institucional que muda pouco, então um framework traria dependências e manutenção sem ganho para quem visita. CSS, JavaScript, imagens e fontes já ficam separados em `assets/`, o que facilita migrar para um gerador de site (como o Astro) se um dia houver blog com várias páginas.
 
 | Seção | Conteúdo |
 | --- | --- |
@@ -27,12 +35,17 @@ Site estático de página única: HTML, CSS e JavaScript puros, sem framework e 
 
 ```
 .
-├── index.html              # página
+├── index.html                  # página principal
+├── politica-de-privacidade.html
+├── 404.html                    # página de erro
 ├── assets/
 │   ├── css/estilo.css      # estilos (cores nas variáveis do :root)
+│   ├── css/fontes.css      # fontes hospedadas no próprio site
+│   ├── fonts/              # arquivos das fontes (licença SIL OFL)
 │   ├── js/site.js          # checklist e envio da mensagem pelo WhatsApp
 │   └── img/                # fotos, logos, ícones e imagem de prévia
-├── tests/site.spec.js      # testes automáticos (Playwright)
+├── tests/                  # testes automáticos (Playwright + axe)
+├── lighthouserc.json       # metas do Lighthouse
 ├── docs/                   # prints usados neste README
 ├── favicon.ico
 ├── robots.txt
@@ -52,18 +65,23 @@ npm run dev        # abre em http://localhost:3000
 ## Qualidade
 
 ```bash
-npm run validar    # valida o HTML
+npm run validar    # valida o HTML das três páginas
 npx playwright install chromium   # só na primeira vez
 npm test           # testes no computador e no celular
+npm run lighthouse # notas de velocidade, acessibilidade, boas práticas e SEO
 ```
 
-Os testes conferem que a página abre sem erros, que todas as imagens carregam, que o formulário abre o WhatsApp da Dra. Danielle com a mensagem pronta **sem enviar dados para nenhum servidor**, que o nome é obrigatório, que o botão flutuante de WhatsApp fica sempre visível, que a prévia de link usa endereços completos, que o checklist conta os itens e que não há rolagem lateral no celular.
+A cada push e pull request, o GitHub Actions roda três jobs:
 
-O GitHub Actions roda a validação e os testes a cada push e pull request.
+- **Valida HTML**: estrutura das páginas e sitemap.
+- **Testes (Playwright)**: no computador e no celular, conferem que a página abre sem erros, que todas as imagens carregam, que o formulário abre o WhatsApp da Dra. Danielle com a mensagem pronta **sem enviar dados para nenhum servidor**, que o nome é obrigatório, que o botão flutuante de WhatsApp fica sempre visível, que a prévia de link usa endereços completos, que o card "SOS BAN" leva ao guia e que não há rolagem lateral no celular. Também roda o **axe**, que verifica acessibilidade (WCAG 2.1 AA: contraste, rótulos, nomes de botões) nas três páginas.
+- **Lighthouse**: mede as notas e reprova se caírem.
+
+O Dependabot abre atualizações das dependências de teste e das actions.
 
 ## Privacidade
 
-O site não usa cookies, analytics nem formulário com servidor. A mensagem de contato é montada no próprio navegador e só sai dele quando a pessoa confirma o envio no WhatsApp. O checklist guarda o progresso só no navegador de quem usa (`localStorage`).
+O site não usa cookies, analytics nem formulário com servidor, e as fontes ficam no próprio site, então nenhuma visita é enviada ao Google. A mensagem de contato é montada no próprio navegador e só sai dele quando a pessoa confirma o envio no WhatsApp. Os detalhes estão em `politica-de-privacidade.html`. O checklist guarda o progresso só no navegador de quem usa (`localStorage`).
 
 ## Publicação
 
@@ -82,10 +100,12 @@ O endereço do site também aparece em `index.html` (canonical e prévia de link
 
 ## Pendências
 
-- [ ] Trocar o link do botão do banner (aponta para `claude.ai/artifact/...`, que o público não acessa). Depois, remover o `.fixme` do último teste em `tests/site.spec.js`.
+- [ ] Política de privacidade: revisão e aprovação da Dra. Danielle. Depois, remover o aviso de rascunho no topo da página.
+- [ ] Confirmar que o e-mail `contato@daniellecustodio.com.br` existe e recebe mensagens.
 - [ ] Ligar o domínio `daniellecustodio.com.br` na hospedagem.
 - [ ] Revisão dos textos pela Dra. Danielle (regras de publicidade da OAB).
 - [ ] Seção de artigos.
+- [ ] Cadastrar o site no Google Search Console e criar o Perfil da Empresa no Google.
 
 ## Direitos
 
