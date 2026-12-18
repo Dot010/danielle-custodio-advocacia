@@ -2,6 +2,15 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.6.0] - 2026-12-18
+
+### Adicionado
+- Guia gratuito do criador em PDF, com botão "Baixar guia em PDF" no topo e no final da página `/criador-de-conteudo`.
+- Testes do download e do arquivo PDF.
+
+### Alterado
+- Netlify: o PDF baixa como arquivo e fica guardado no navegador por só 1 hora, para atualizações aparecerem rápido.
+
 ## [1.5.1] - 2026-12-18
 
 ### Adicionado

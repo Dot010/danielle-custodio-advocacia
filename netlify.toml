@@ -16,6 +16,13 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
+# O guia em PDF pode ser atualizado: guarda por só 1 hora e baixa como arquivo.
+[[headers]]
+  for = "/assets/docs/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+    Content-Disposition = "attachment"
+
 # Arquivos do projeto que não precisam ficar públicos.
 [[redirects]]
   from = "/tests/*"

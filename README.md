@@ -38,6 +38,8 @@ HTML puro foi uma escolha: é uma página institucional que muda pouco, então u
 | `/fui-banido` | Fui banido, e agora? | Quem teve conta de jogo ou rede social banida. O card "SOS BAN" do site leva para cá. |
 | `/criador-de-conteudo` | Guia jurídico do criador | Streamers, youtubers, cosplayers e outros criadores. O card "Criadores e streamers" do site leva para cá. |
 
+O guia do criador tem botões para baixar o **Guia gratuito do criador em PDF** (`assets/docs/Guia-do-Criador-Danielle-Custodio.pdf`). Para atualizar o guia, substitua o arquivo mantendo o mesmo nome.
+
 As duas servem de destino para anúncios (Google Ads) e têm botões de WhatsApp com mensagem pronta para cada assunto.
 
 ## Estrutura
@@ -54,6 +56,7 @@ As duas servem de destino para anúncios (Google Ads) e têm botões de WhatsApp
 │   ├── css/fontes.css      # fontes hospedadas no próprio site
 │   ├── css/animacoes.css   # introdução PRESS START, entrada ao rolar e barra de HP
 │   ├── css/fui-banido.css, css/criador-de-conteudo.css   # estilos das landing pages
+│   ├── docs/               # guia do criador em PDF
 │   ├── fonts/              # arquivos das fontes (licença SIL OFL)
 │   ├── js/site.js          # checklist e envio da mensagem pelo WhatsApp
 │   ├── js/animacoes.js     # controla a introdução e a entrada ao rolar

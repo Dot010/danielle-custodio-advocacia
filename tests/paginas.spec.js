@@ -70,3 +70,23 @@ test("checklist de provas lembra os itens marcados", async ({ page }) => {
   await page.reload();
   await expect(page.locator(".check input").first()).toBeChecked();
 });
+
+test.describe("guia do criador em PDF", () => {
+  test("botões baixam o PDF com o nome certo", async ({ page }) => {
+    await page.goto("/criador-de-conteudo");
+    const botoes = page.getByRole("link", { name: "Baixar guia em PDF" });
+    await expect(botoes).toHaveCount(2);
+    for (const botao of await botoes.all()) {
+      await botao.scrollIntoViewIfNeeded();
+      const [download] = await Promise.all([page.waitForEvent("download"), botao.click()]);
+      expect(download.suggestedFilename()).toBe("Guia-do-Criador-Danielle-Custodio.pdf");
+    }
+  });
+
+  test("o arquivo existe e é um PDF", async ({ request }) => {
+    const resp = await request.get("/assets/docs/Guia-do-Criador-Danielle-Custodio.pdf");
+    expect(resp.ok()).toBe(true);
+    const corpo = await resp.body();
+    expect(corpo.subarray(0, 5).toString()).toBe("%PDF-");
+  });
+});

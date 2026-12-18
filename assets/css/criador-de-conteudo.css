@@ -145,3 +145,8 @@ footer .wrap { padding-block: 30px; display: flex; justify-content: space-betwee
 footer img { height: 48px; width: auto; display: block; }
 
 @media (prefers-reduced-motion: reduce) { .blink, .faixa-track { animation: none; } html { scroll-behavior: auto; } }
+
+/* Botão de download do guia em PDF */
+.btn-pdf svg { flex: none; }
+.final .btn-pdf { margin-top: 2px; }
+.pdf-info { display: block; color: var(--suave); font-size: 13px; }
