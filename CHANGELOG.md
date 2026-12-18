@@ -2,6 +2,22 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.2.0] - 2026-12-18
+
+### Adicionado
+- Formulário de contato abre o WhatsApp da Dra. Danielle com a mensagem pronta (botão "Enviar pelo WhatsApp"), com botão de reserva caso o navegador bloqueie a nova aba.
+- Botão flutuante de WhatsApp, sempre visível (no celular, só o ícone).
+- `sitemap.xml`, endereço canônico e prévia de link com endereços completos do domínio `daniellecustodio.com.br`.
+- `netlify.toml` com publicação, cabeçalhos de segurança, cache e bloqueio de arquivos internos.
+- Testes do envio pelo WhatsApp, do nome obrigatório, do botão flutuante e da prévia de link.
+
+### Alterado
+- Hospedagem passa da Vercel para a Netlify (plano gratuito permite uso comercial).
+- Rodapé com espaço para o botão flutuante não cobrir o texto.
+
+### Removido
+- `vercel.json`.
+
 ## [1.1.0] - 2026-12-18
 
 ### Adicionado

@@ -36,7 +36,7 @@ test("todas as seções do menu existem", async ({ page }) => {
   }
 });
 
-test("formulário monta a mensagem sem enviar nada", async ({ page }) => {
+test("formulário abre o WhatsApp com a mensagem pronta", async ({ page, context }) => {
   const requisicoes = [];
   await page.goto("/");
   page.on("request", (r) => requisicoes.push(r.url()));
@@ -45,14 +45,57 @@ test("formulário monta a mensagem sem enviar nada", async ({ page }) => {
   await page.fill("#f-plat", "Instagram");
   await page.selectOption("#f-tipo", "Conta banida ou suspensa");
   await page.fill("#f-relato", "Minha conta foi suspensa ontem.");
-  await page.click("#msgform button[type=submit]");
 
-  const texto = page.locator("#outtext");
-  await expect(texto).toBeVisible();
-  await expect(texto).toContainText("Meu nome é Maria Teste");
-  await expect(texto).toContainText("Conta banida ou suspensa (Instagram)");
-  await expect(texto).toContainText("Minha conta foi suspensa ontem.");
+  // O WhatsApp abre numa nova aba; o teste só confere o endereço, sem acessar o site.
+  let pedido = "";
+  await context.route("https://wa.me/**", (r) => {
+    pedido = r.request().url();
+    return r.abort();
+  });
+  await page.click("#msgform button[type=submit]");
+  await expect.poll(() => pedido).not.toBe("");
+  const url = new URL(pedido);
+  expect(url.origin + url.pathname).toBe("https://wa.me/5555992069011");
+  const texto = url.searchParams.get("text");
+  expect(texto).toContain("Meu nome é Maria Teste");
+  expect(texto).toContain("Conta banida ou suspensa (Instagram)");
+  expect(texto).toContain("Minha conta foi suspensa ontem.");
+
+  // A mensagem também aparece na página, com o botão de reserva e o de copiar.
+  await expect(page.locator("#outtext")).toContainText("Meu nome é Maria Teste");
+  await expect(page.locator("#wabtn")).toHaveAttribute("href", pedido);
+  await expect(page.locator("#copybtn")).toBeVisible();
+
+  // Nenhum dado do formulário vai para servidor nenhum além do próprio site.
   expect(requisicoes.filter((u) => !u.startsWith("http://localhost"))).toEqual([]);
+});
+
+test("nome é obrigatório antes de enviar", async ({ page, context }) => {
+  await page.goto("/");
+  let abriu = false;
+  context.on("page", () => (abriu = true));
+  await page.click("#msgform button[type=submit]");
+  await page.waitForTimeout(300);
+  expect(abriu).toBe(false);
+  await expect(page.locator("#out")).toBeHidden();
+});
+
+test("botão flutuante de WhatsApp aparece e leva ao número certo", async ({ page }) => {
+  await page.goto("/");
+  const botao = page.getByRole("link", { name: "Conversar com a Dra. Danielle pelo WhatsApp" });
+  await expect(botao).toBeVisible();
+  await expect(botao).toHaveAttribute("href", /^https:\/\/wa\.me\/5555992069011\?text=/);
+  await page.mouse.wheel(0, 3000);
+  await expect(botao).toBeInViewport();
+});
+
+test("prévia de link usa endereços completos", async ({ page }) => {
+  await page.goto("/");
+  for (const prop of ["og:image", "og:url"]) {
+    await expect(page.locator(`meta[property="${prop}"]`)).toHaveAttribute("content", /^https:\/\//);
+  }
+  const resp = await page.request.get("/assets/img/og-imagem.jpg");
+  expect(resp.ok()).toBe(true);
 });
 
 test("checklist conta os itens marcados", async ({ page }) => {

@@ -15,6 +15,8 @@
 
   var form = document.getElementById("msgform"), out = document.getElementById("out");
   var outtext = document.getElementById("outtext"), ok = document.getElementById("okmsg");
+  var wabtn = document.getElementById("wabtn");
+  var numero = form.getAttribute("data-whatsapp");
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var nome = document.getElementById("f-nome").value.trim();
@@ -27,6 +29,10 @@
       (relato ? "\n" + relato + "\n" : "") +
       "\nGostaria de agendar uma consulta.";
     out.hidden = false; ok.textContent = "";
+    var link = "https://wa.me/" + numero + "?text=" + encodeURIComponent(outtext.textContent);
+    wabtn.href = link;
+    // Se o navegador bloquear a nova aba, o botão "Abrir no WhatsApp" continua disponível.
+    window.open(link, "_blank", "noopener");
   });
   document.getElementById("copybtn").addEventListener("click", function () {
     var t = outtext.textContent;

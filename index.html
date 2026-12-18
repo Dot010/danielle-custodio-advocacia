@@ -8,13 +8,15 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<!-- Prévia de link (WhatsApp, Instagram, LinkedIn). Quando houver domínio, troque og:image e og:url por endereços completos (https://...). -->
+<link rel="canonical" href="https://daniellecustodio.com.br/">
+<!-- Prévia de link (WhatsApp, Instagram, LinkedIn). Se o domínio mudar, troque aqui, no canonical e no sitemap.xml. -->
+<meta property="og:url" content="https://daniellecustodio.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Danielle Custodio Advocacia">
 <meta property="og:title" content="Danielle Custodio Advocacia | Direito Digital e Direito Gamer">
 <meta property="og:description" content="Contas banidas, golpes digitais, contratos de publicidade, dados pessoais e direitos autorais. Orientação técnica, explicada com clareza.">
-<meta property="og:image" content="/assets/img/og-imagem.jpg">
+<meta property="og:image" content="https://daniellecustodio.com.br/assets/img/og-imagem.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Danielle Custodio no escritório, com o logo DC">
@@ -235,7 +237,7 @@
           <div class="canal"><small style="font-family: var(--serifa); font-style: italic; font-size: 20px; letter-spacing: 0; text-transform: none; color: var(--creme);">Atendimento 100% online</small></div>
         </div>
       </div>
-      <form class="msg" id="msgform">
+      <form class="msg" id="msgform" data-whatsapp="5555992069011">
         <h3>Conte um pouco sobre o seu caso</h3>
         <div class="row2">
           <label for="f-nome">Nome<input id="f-nome" name="nome" required placeholder="Seu nome completo"></label>
@@ -253,10 +255,11 @@
           </select>
         </label>
         <label for="f-relato">Resumo do caso<textarea id="f-relato" name="relato" placeholder="Quando aconteceu, o que você já tentou e quais provas tem."></textarea></label>
-        <div><button class="btn" type="submit">Gerar mensagem</button></div>
+        <div><button class="btn" type="submit">Enviar pelo WhatsApp</button></div>
+        <p class="form-nota">Abre o WhatsApp com a mensagem pronta. Nada é enviado antes de você confirmar no app.</p>
         <div class="out" id="out" hidden>
           <pre id="outtext"></pre>
-          <div class="acoes"><button class="btn ghost dark-text" type="button" id="copybtn">Copiar mensagem</button><span class="ok" id="okmsg" aria-live="polite"></span></div>
+          <div class="acoes"><a class="btn" id="wabtn" href="https://wa.me/5555992069011" target="_blank" rel="noopener">Abrir no WhatsApp</a><button class="btn ghost dark-text" type="button" id="copybtn">Copiar mensagem</button><span class="ok" id="okmsg" aria-live="polite"></span></div>
         </div>
       </form>
     </div>
@@ -270,5 +273,9 @@
   </div>
 </footer>
 
+<a class="wa-flutuante" href="https://wa.me/5555992069011?text=Ol%C3%A1%2C%20Dra.%20Danielle.%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener" aria-label="Conversar com a Dra. Danielle pelo WhatsApp">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg>
+  <span>WhatsApp</span>
+</a>
 <script src="assets/js/site.js" defer></script>
 </body></html>

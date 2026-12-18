@@ -309,3 +309,15 @@ footer .m { font-family: var(--mao); font-size: 26px; color: var(--ambar); }
 .leitor-artigo .btn { justify-self: start; margin-top: 12px; }
 .leitor-outros { display: grid; gap: 20px; border-top: 1px solid var(--linha); padding-top: 40px; }
 .leitor-outros h2 { font-size: 26px; }
+
+/* Nota do formulário */
+.form-nota { margin: -6px 0 0; font-size: 13px; color: var(--texto-suave-claro); }
+
+/* Botão flutuante de WhatsApp */
+.wa-flutuante { position: fixed; z-index: 20; right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 20px 0 16px; border-radius: 999px; background: var(--ambar); color: var(--fundo); font-family: var(--pixel); font-size: 14px; text-transform: uppercase; letter-spacing: .06em; text-decoration: none; box-shadow: 0 6px 20px rgba(26, 17, 12, .35); transition: background .15s, transform .15s; }
+.wa-flutuante:hover { background: #ffb64f; transform: translateY(-2px); }
+.wa-flutuante:focus-visible { outline: 3px solid var(--fundo); outline-offset: 3px; }
+@media (max-width: 600px) { .wa-flutuante { width: 56px; padding: 0; justify-content: center; } .wa-flutuante span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .wa-flutuante { transition: none; } .wa-flutuante:hover { transform: none; } }
+/* Espaço para o botão flutuante não cobrir o rodapé */
+footer { padding-bottom: 92px; }

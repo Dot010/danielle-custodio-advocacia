@@ -17,8 +17,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run validar
-      - name: Confere o JSON da Vercel
-        run: node -e "JSON.parse(require('fs').readFileSync('vercel.json','utf8'))"
+      - name: Confere o sitemap
+        run: node -e "const s=require('fs').readFileSync('sitemap.xml','utf8'); if(!s.includes('<loc>https://')) process.exit(1)"
 
   testes:
     name: Testes (Playwright)
