@@ -6,14 +6,35 @@ on:
   pull_request:
 
 jobs:
-  validar-html:
+  validar:
+    name: Valida HTML
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Valida o HTML
-        run: npx --yes html-validate@9 index.html
+          cache: npm
+      - run: npm ci
+      - run: npm run validar
       - name: Confere o JSON da Vercel
         run: node -e "JSON.parse(require('fs').readFileSync('vercel.json','utf8'))"
+
+  testes:
+    name: Testes (Playwright)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: relatorio-playwright
+          path: test-results/
+          retention-days: 7

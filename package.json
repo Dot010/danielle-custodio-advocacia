@@ -1,0 +1,16 @@
+{
+  "name": "danielle-custodio-advocacia",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Site institucional de Danielle Custodio Advocacia",
+  "scripts": {
+    "dev": "serve . -l 3000",
+    "validar": "html-validate index.html",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "html-validate": "^9.0.0",
+    "serve": "^14.2.0"
+  }
+}
