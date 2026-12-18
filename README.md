@@ -31,20 +31,33 @@ HTML puro foi uma escolha: é uma página institucional que muda pouco, então u
 | `#conteudo` | Instagram e TikTok |
 | `#contato` | WhatsApp e formulário que abre o WhatsApp com a mensagem pronta |
 
+## Landing pages
+
+| Endereço | Página | Para quê |
+| --- | --- | --- |
+| `/fui-banido` | Fui banido, e agora? | Quem teve conta de jogo ou rede social banida. O card "SOS BAN" do site leva para cá. |
+| `/criador-de-conteudo` | Guia jurídico do criador | Streamers, youtubers, cosplayers e outros criadores. |
+
+As duas servem de destino para anúncios (Google Ads) e têm botões de WhatsApp com mensagem pronta para cada assunto.
+
 ## Estrutura
 
 ```
 .
 ├── index.html                  # página principal
+├── fui-banido.html            # landing page SOS Ban (/fui-banido)
+├── criador-de-conteudo.html   # guia jurídico do criador (/criador-de-conteudo)
 ├── politica-de-privacidade.html
 ├── 404.html                    # página de erro
 ├── assets/
 │   ├── css/estilo.css      # estilos (cores nas variáveis do :root)
 │   ├── css/fontes.css      # fontes hospedadas no próprio site
 │   ├── css/animacoes.css   # introdução PRESS START, entrada ao rolar e barra de HP
+│   ├── css/fui-banido.css, css/criador-de-conteudo.css   # estilos das landing pages
 │   ├── fonts/              # arquivos das fontes (licença SIL OFL)
 │   ├── js/site.js          # checklist e envio da mensagem pelo WhatsApp
 │   ├── js/animacoes.js     # controla a introdução e a entrada ao rolar
+│   ├── js/fui-banido.js    # checklist de provas da página SOS Ban
 │   └── img/                # fotos, logos, ícones e imagem de prévia
 ├── tests/                  # testes automáticos (Playwright + axe)
 ├── lighthouserc.json       # metas do Lighthouse

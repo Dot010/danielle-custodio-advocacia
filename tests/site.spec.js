@@ -136,12 +136,21 @@ test("não tem rolagem para o lado", async ({ page }) => {
   expect(sobra).toBeLessThanOrEqual(1);
 });
 
-test("card SOS BAN leva ao guia", async ({ page }) => {
+test("card SOS BAN leva à página Fui banido", async ({ page }) => {
   await entrar(page);
   const card = page.locator("a.ban-card");
-  await expect(card).toHaveAttribute("href", "https://claude.ai/artifact/N1AiSCKA6TaiQVned4z3Bi");
-  await expect(card).toHaveAttribute("rel", /noopener/);
+  await expect(card).toHaveAttribute("href", "/fui-banido");
   await expect(card).toContainText("Abrir guia");
+  await card.click();
+  await expect(page).toHaveURL(/\/fui-banido$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Fui banido, e agora?");
+});
+
+test("nenhum link aponta para o Claude", async ({ page }) => {
+  for (const caminho of ["/", "/fui-banido", "/criador-de-conteudo"]) {
+    await page.goto(caminho);
+    await expect(page.locator('a[href*="claude.ai"]')).toHaveCount(0);
+  }
 });
 
 test("e-mail de contato é o que existe", async ({ page }) => {

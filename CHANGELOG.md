@@ -2,6 +2,20 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.5.0] - 2026-12-18
+
+### Adicionado
+- Landing page "Fui banido, e agora?" em `/fui-banido`, com checklist de provas que fica salvo no navegador.
+- Landing page "Guia jurídico do criador" em `/criador-de-conteudo`.
+- Botões de WhatsApp das landing pages com mensagem pronta para cada assunto.
+- As duas páginas no sitemap, nos testes (Playwright e axe) e no Lighthouse.
+- Fontes Tinos e Silkscreen negrito hospedadas no site, usadas pelas landing pages.
+
+### Alterado
+- Card "SOS BAN" do site leva para `/fui-banido` (antes ia para um link externo).
+- No guia do criador, o link "Ver o guia SOS Ban" leva para `/fui-banido`.
+- Nas landing pages: número de WhatsApp e e-mail iguais aos do site, imagens e estilos em arquivos próprios, sem Google Fonts, e cores ajustadas para o contraste mínimo de acessibilidade.
+
 ## [1.4.1] - 2026-12-18
 
 ### Corrigido

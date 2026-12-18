@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
   await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
 });
 
-for (const caminho of ["/", "/404.html", "/politica-de-privacidade.html"]) {
+for (const caminho of ["/", "/404.html", "/politica-de-privacidade.html", "/fui-banido", "/criador-de-conteudo"]) {
   test(`sem problemas de acessibilidade (WCAG 2.1 AA) em ${caminho}`, async ({ page }) => {
     await (caminho === "/" ? entrar(page) : page.goto(caminho));
     const resultado = await new AxeBuilder({ page })
