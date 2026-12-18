@@ -55,7 +55,7 @@ test("formulário abre o WhatsApp com a mensagem pronta", async ({ page, context
   await page.click("#msgform button[type=submit]");
   await expect.poll(() => pedido).not.toBe("");
   const url = new URL(pedido);
-  expect(url.origin + url.pathname).toBe("https://wa.me/5555992069011");
+  expect(url.origin + url.pathname).toBe("https://wa.me/555592090211");
   const texto = url.searchParams.get("text");
   expect(texto).toContain("Meu nome é Maria Teste");
   expect(texto).toContain("Conta banida ou suspensa (Instagram)");
@@ -84,7 +84,7 @@ test("botão flutuante de WhatsApp aparece e leva ao número certo", async ({ pa
   await page.goto("/");
   const botao = page.getByRole("link", { name: "Conversar com a Dra. Danielle pelo WhatsApp" });
   await expect(botao).toBeVisible();
-  await expect(botao).toHaveAttribute("href", /^https:\/\/wa\.me\/5555992069011\?text=/);
+  await expect(botao).toHaveAttribute("href", /^https:\/\/wa\.me\/555592090211\?text=/);
   await page.mouse.wheel(0, 3000);
   await expect(botao).toBeInViewport();
 });
@@ -107,7 +107,7 @@ test("checklist conta os itens marcados", async ({ page }) => {
 
 test("links de contato apontam para os perfis certos", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator('a[href="https://wa.me/5555992069011"]').first()).toBeAttached();
+  await expect(page.locator('a[href="https://wa.me/555592090211"]').first()).toBeAttached();
   await expect(page.locator('a[href="https://instagram.com/daniellecustodio.adv"]').first()).toBeAttached();
   await expect(page.locator('a[href^="https://www.tiktok.com/@daniellecustodio.adv"]').first()).toBeAttached();
 });

@@ -2,6 +2,11 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.3.1] - 2026-12-18
+
+### Corrigido
+- Número de WhatsApp atualizado para +55 55 9209-0211 em todos os botões, no formulário, na página 404 e nos dados estruturados.
+
 ## [1.3.0] - 2026-12-18
 
 ### Adicionado
