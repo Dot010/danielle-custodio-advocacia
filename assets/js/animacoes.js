@@ -26,7 +26,7 @@
 
   // ----- Entrada suave ao rolar -----
   if (reduzir || !("IntersectionObserver" in window)) return;
-  var alvos = document.querySelectorAll(".area, .ig-post, .sec-head h2");
+  var alvos = document.querySelectorAll(".area, .guia-card, .ig-post, .sec-head h2");
   var grupos = new Set();
   alvos.forEach(function (el) { el.classList.add("revelar"); grupos.add(el.parentElement); });
   // Observa o bloco que contém os itens e mostra um por um.

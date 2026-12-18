@@ -27,6 +27,7 @@ HTML puro foi uma escolha: é uma página institucional que muda pouco, então u
 | `#sobre` | Sobre a advogada |
 | `#areas` | Áreas de atuação |
 | `#metodo` | Como funciona o atendimento, com checklist de documentos |
+| `#guias` | Guias gratuitos: banners para as duas landing pages |
 | `#duvidas` | Perguntas frequentes |
 | `#conteudo` | Instagram e TikTok |
 | `#contato` | WhatsApp e formulário que abre o WhatsApp com a mensagem pronta |
@@ -35,8 +36,8 @@ HTML puro foi uma escolha: é uma página institucional que muda pouco, então u
 
 | Endereço | Página | Para quê |
 | --- | --- | --- |
-| `/fui-banido` | Fui banido, e agora? | Quem teve conta de jogo ou rede social banida. O card "SOS BAN" do site leva para cá. |
-| `/criador-de-conteudo` | Guia jurídico do criador | Streamers, youtubers, cosplayers e outros criadores. O card "Criadores e streamers" do site leva para cá. |
+| `/fui-banido` | Fui banido, e agora? | Quem teve conta de jogo ou rede social banida. O banner "SOS BAN" da seção Guias gratuitos leva para cá. |
+| `/criador-de-conteudo` | Guia jurídico do criador | Streamers, youtubers, cosplayers e outros criadores. O banner da seção Guias gratuitos e o card "Criadores e streamers" levam para cá. |
 
 O guia do criador tem botões para baixar o **Guia gratuito do criador em PDF** (`assets/docs/Guia-do-Criador-Danielle-Custodio.pdf`). Para atualizar o guia, substitua o arquivo mantendo o mesmo nome.
 

@@ -2,6 +2,14 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.7.0] - 2026-12-18
+
+### Adicionado
+- Seção "Guias gratuitos" logo depois do "Como trabalho", com dois banners grandes: "Fui banido, e agora?" (`/fui-banido`) e "O mínimo de direito que todo criador precisa saber" (`/criador-de-conteudo`).
+
+### Alterado
+- O card SOS BAN saiu de dentro do "Como trabalho", que ganhou o título "Como funciona o atendimento".
+
 ## [1.6.0] - 2026-12-18
 
 ### Adicionado

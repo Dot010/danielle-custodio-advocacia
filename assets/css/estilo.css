@@ -343,3 +343,20 @@ footer .direitos a { color: inherit; }
 /* Link de um card de área para a página do assunto */
 .area-link { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-family: var(--pixel); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ambar-escuro); text-decoration: none; }
 .area-link:hover, .area-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Seção "Guias gratuitos": dois banners grandes para as landing pages */
+.guias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+.guia-card { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; min-height: 300px; padding: 26px 30px 28px; gap: 10px; margin-top: 0; }
+.guia-card .ban-tit { font-size: clamp(26px, 2.8vw, 34px); max-width: 18ch; }
+.guia-card .ban-txt { max-width: 46ch; }
+.guia-pixel { align-self: flex-end; margin-bottom: auto; padding-bottom: 18px; font-family: var(--pixel); font-size: clamp(22px, 3vw, 34px); line-height: 1; letter-spacing: .04em; opacity: .9; }
+.guia-ban .guia-pixel { color: var(--coral); }
+.guia-criador .tag { color: var(--ambar); border-color: var(--ambar); }
+.guia-criador .guia-pixel { color: var(--ambar); }
+.guia-card:hover .ban-cta, .guia-card:focus-visible .ban-cta { text-decoration: underline; text-underline-offset: 4px; }
+.guia-card:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .guias { grid-template-columns: minmax(0, 1fr); }
+  .guia-card { min-height: 260px; }
+}
+@media (prefers-reduced-motion: reduce) { .guia-card, .ban-card { transition: none; } .ban-card:hover { transform: none; } }

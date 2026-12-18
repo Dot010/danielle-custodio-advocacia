@@ -136,14 +136,30 @@ test("não tem rolagem para o lado", async ({ page }) => {
   expect(sobra).toBeLessThanOrEqual(1);
 });
 
-test("card SOS BAN leva à página Fui banido", async ({ page }) => {
+test("seção Guias gratuitos mostra os dois banners depois do Como trabalho", async ({ page }) => {
   await entrar(page);
-  const card = page.locator("a.ban-card");
-  await expect(card).toHaveAttribute("href", "/fui-banido");
-  await expect(card).toContainText("Abrir guia");
-  await card.click();
+  const ordem = await page.$$eval("main > section, body > section", (ss) => ss.map((s) => s.id));
+  expect(ordem.indexOf("guias")).toBe(ordem.indexOf("metodo") + 1);
+  await expect(page.locator("#metodo .ban-card")).toHaveCount(0);
+  await expect(page.locator("#guias .guia-card")).toHaveCount(2);
+});
+
+test("banner SOS BAN leva à página Fui banido", async ({ page }) => {
+  await entrar(page);
+  const banner = page.locator("a.guia-ban");
+  await expect(banner).toHaveAttribute("href", "/fui-banido");
+  await banner.click();
   await expect(page).toHaveURL(/\/fui-banido$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Fui banido, e agora?");
+});
+
+test("banner do guia do criador leva à página do criador", async ({ page }) => {
+  await entrar(page);
+  const banner = page.locator("a.guia-criador");
+  await expect(banner).toHaveAttribute("href", "/criador-de-conteudo");
+  await banner.click();
+  await expect(page).toHaveURL(/\/criador-de-conteudo$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("O mínimo de direito");
 });
 
 test("nenhum link aponta para o Claude", async ({ page }) => {
