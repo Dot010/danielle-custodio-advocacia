@@ -360,3 +360,6 @@ footer .direitos a { color: inherit; }
   .guia-card { min-height: 260px; }
 }
 @media (prefers-reduced-motion: reduce) { .guia-card, .ban-card { transition: none; } .ban-card:hover { transform: none; } }
+/* Aviso de análise individual perto dos botões de WhatsApp */
+.nota-caso { display: block; margin: -6px 0 0; font-size: 13px; color: var(--texto-suave-claro); }
+.canal .val .selo { width: 17px; height: 17px; vertical-align: -2px; margin-left: 4px; }

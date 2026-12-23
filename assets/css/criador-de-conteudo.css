@@ -150,3 +150,7 @@ footer img { height: 48px; width: auto; display: block; }
 .btn-pdf svg { flex: none; }
 .final .btn-pdf { margin-top: 2px; }
 .pdf-info { display: block; color: var(--suave); font-size: 13px; }
+/* Aviso de análise individual, e-mail clicável e rodapé com OAB */
+.final .nota-caso { margin-top: -12px; font-size: 13px; color: var(--suave); }
+.final a.email { text-decoration: underline; text-decoration-color: var(--ambar); text-underline-offset: 5px; }
+footer .direitos a { color: inherit; }

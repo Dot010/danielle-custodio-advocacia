@@ -2,6 +2,19 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.8.0] - 2026-12-23
+
+### Adicionado
+- Rodapé com identificação da advogada em todas as páginas: "Danielle Custodio · OAB/RS 136.865 · Política de privacidade · Atendimento 100% online".
+- Aviso "Cada caso é analisado individualmente." perto dos botões de WhatsApp.
+- Selo ao lado de @daniellecustodio.adv no bloco de contato.
+- Testes do rodapé com OAB, do e-mail clicável e da política publicada.
+
+### Alterado
+- Textos revisados pela Dra. Danielle conforme o Código de Ética da OAB: "Enviar pelo WhatsApp" virou "Falar pelo WhatsApp"; "Eu indico o melhor caminho" virou "Eu explico as opções possíveis"; "fale comigo" virou "entre em contato" na página Fui banido.
+- E-mail de contato agora é clicável (mailto) na página principal e nas duas landing pages.
+- Política de privacidade aprovada e publicada (CNPJ, base legal, compartilhamento, prazos de guarda, menores de idade). Saiu o aviso de rascunho.
+
 ## [1.7.0] - 2026-12-18
 
 ### Adicionado

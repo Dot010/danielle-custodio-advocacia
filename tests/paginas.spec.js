@@ -90,3 +90,25 @@ test.describe("guia do criador em PDF", () => {
     expect(corpo.subarray(0, 5).toString()).toBe("%PDF-");
   });
 });
+
+// Regras da OAB: identificação da advogada em todas as páginas.
+for (const caminho of ["/", "/fui-banido", "/criador-de-conteudo", "/politica-de-privacidade.html", "/404.html"]) {
+  test(`${caminho} mostra o número da OAB no rodapé`, async ({ page }) => {
+    await page.goto(caminho);
+    await expect(page.locator("footer")).toContainText("OAB/RS 136.865");
+    await expect(page.locator("footer a", { hasText: "Política de privacidade" })).toBeVisible();
+  });
+}
+
+test("e-mail é clicável nas páginas de contato", async ({ page }) => {
+  for (const caminho of ["/", "/fui-banido", "/criador-de-conteudo"]) {
+    await page.goto(caminho);
+    await expect(page.locator('a[href="mailto:advdaniellecustodio@gmail.com"]').first()).toBeAttached();
+  }
+});
+
+test("política de privacidade está publicada, sem aviso de rascunho", async ({ page }) => {
+  await page.goto("/politica-de-privacidade.html");
+  await expect(page.locator(".aviso-rascunho")).toHaveCount(0);
+  await expect(page.getByText("70.755.691/0001-19")).toBeVisible();
+});
