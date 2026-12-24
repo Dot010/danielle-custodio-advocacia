@@ -2,7 +2,13 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
-## [1.9.0] - 2026-12-24
+## [1.9.1] - 2026-12-24
+
+### Adicionado
+- Arquivo de verificação do Google Search Console (`googlead04eb7e3174bbcb.html`). Precisa ficar no site para a verificação continuar valendo.
+- `.htmlvalidateignore` para o validador de HTML não tratar esse arquivo como página.
+
+ - 2026-12-24
 
 ### Adicionado
 - Área de artigos: lista em `/artigos/` e uma página por artigo, com o mesmo topo, rodapé e fontes do site, aviso "conteúdo informativo" e botão "Falar pelo WhatsApp".

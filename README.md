@@ -155,7 +155,8 @@ O endereço do site também aparece em `index.html` (canonical e prévia de link
 - [x] Ligar o domínio `daniellecustodio.com.br` na hospedagem.
 - [x] Revisão dos textos pela Dra. Danielle (regras de publicidade da OAB).
 - [x] Seção de artigos com painel.
-- [ ] Cadastrar o site no Google Search Console e criar o Perfil da Empresa no Google.
+- [x] Cadastrar o site no Google Search Console (arquivo `googlead04eb7e3174bbcb.html` na raiz: não apagar).
+- [ ] Criar o Perfil da Empresa no Google (depois da troca do nome do escritório).
 
 ## Direitos
 
