@@ -32,7 +32,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: relatorio-playwright
@@ -53,7 +53,7 @@ jobs:
         run: npm run artigos
       - name: Mede velocidade, acessibilidade, boas práticas e SEO
         run: npx lhci autorun
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: relatorio-lighthouse
