@@ -52,17 +52,21 @@ As duas servem de destino para anúncios (Google Ads) e têm botões de WhatsApp
 ├── criador-de-conteudo.html   # guia jurídico do criador (/criador-de-conteudo)
 ├── politica-de-privacidade.html
 ├── 404.html                    # página de erro
+├── admin/                      # painel de artigos (Decap CMS): index.html e config.yml
+├── conteudo/artigos/           # artigos escritos no painel (um .md por artigo)
+├── scripts/gerar-artigos.mjs   # transforma os .md em /artigos/ (roda na Netlify)
 ├── assets/
 │   ├── css/estilo.css      # estilos (cores nas variáveis do :root)
 │   ├── css/fontes.css      # fontes hospedadas no próprio site
 │   ├── css/animacoes.css   # introdução PRESS START, entrada ao rolar e barra de HP
+│   ├── css/artigos.css     # lista e página de artigo
 │   ├── css/fui-banido.css, css/criador-de-conteudo.css   # estilos das landing pages
 │   ├── docs/               # guia do criador em PDF
 │   ├── fonts/              # arquivos das fontes (licença SIL OFL)
 │   ├── js/site.js          # checklist e envio da mensagem pelo WhatsApp
 │   ├── js/animacoes.js     # controla a introdução e a entrada ao rolar
 │   ├── js/fui-banido.js    # checklist de provas da página SOS Ban
-│   └── img/                # fotos, logos, ícones e imagem de prévia
+│   └── img/                # fotos, logos, ícones e imagem de prévia (img/artigos: imagens enviadas pelo painel)
 ├── tests/                  # testes automáticos (Playwright + axe)
 ├── lighthouserc.json       # metas do Lighthouse
 ├── docs/                   # prints usados neste README
@@ -78,8 +82,27 @@ Requer Node.js 20 ou mais novo.
 
 ```bash
 npm install
-npm run dev        # abre em http://localhost:3000
+npm run dev        # gera os artigos e abre em http://localhost:3000
 ```
+
+## Artigos
+
+A Dra. Danielle escreve e publica artigos sozinha, em **daniellecustodio.com.br/admin**, com e-mail e senha. Não precisa de conta no GitHub.
+
+Como funciona:
+
+1. O painel ([Decap CMS](https://decapcms.org)) salva cada artigo como um arquivo `.md` em `conteudo/artigos/`, com um commit neste repositório.
+2. A Netlify percebe o commit e roda `node scripts/gerar-artigos.mjs`, que cria `/artigos/` (lista), `/artigos/<nome>` (cada artigo) e atualiza o `sitemap.xml`.
+3. Em cerca de 1 minuto o artigo está no ar. Artigos marcados como **Rascunho** ficam salvos, mas não aparecem.
+
+O script não usa bibliotecas: o texto do painel vira HTML com o mesmo topo, rodapé e fontes do site. HTML digitado no texto aparece como texto (nunca vira código).
+
+### Ativar o login (uma vez, no painel da Netlify)
+
+1. **Project configuration → Identity → Enable Identity.**
+2. Em **Registration**, escolher **Invite only** (ninguém se cadastra sozinho).
+3. Em **Services → Git Gateway**, clicar em **Enable Git Gateway**.
+4. Em **Identity → Invite users**, convidar o e-mail da Dra. Danielle. Ela recebe o convite, cria a senha e já entra no painel.
 
 ## Qualidade
 
@@ -127,11 +150,11 @@ O endereço do site também aparece em `index.html` (canonical e prévia de link
 
 ## Pendências
 
-- [ ] Política de privacidade: revisão e aprovação da Dra. Danielle. Depois, remover o aviso de rascunho no topo da página.
+- [x] Política de privacidade aprovada e publicada.
 - [ ] E-mail com o domínio (ex.: `contato@daniellecustodio.com.br`): por enquanto o site usa `advdaniellecustodio@gmail.com`.
-- [ ] Ligar o domínio `daniellecustodio.com.br` na hospedagem.
-- [ ] Revisão dos textos pela Dra. Danielle (regras de publicidade da OAB).
-- [ ] Seção de artigos.
+- [x] Ligar o domínio `daniellecustodio.com.br` na hospedagem.
+- [x] Revisão dos textos pela Dra. Danielle (regras de publicidade da OAB).
+- [x] Seção de artigos com painel.
 - [ ] Cadastrar o site no Google Search Console e criar o Perfil da Empresa no Google.
 
 ## Direitos

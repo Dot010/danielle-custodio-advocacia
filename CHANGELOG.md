@@ -2,6 +2,20 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.9.0] - 2026-12-24
+
+### Adicionado
+- Área de artigos: lista em `/artigos/` e uma página por artigo, com o mesmo topo, rodapé e fontes do site, aviso "conteúdo informativo" e botão "Falar pelo WhatsApp".
+- Painel em `/admin/` (Decap CMS + Netlify Identity) para a Dra. Danielle escrever, salvar rascunhos e publicar sem depender de ninguém.
+- `scripts/gerar-artigos.mjs`: gera as páginas e o `sitemap.xml` na Netlify, sem bibliotecas. Artigos têm dados para o Google (Article em JSON-LD, canonical, prévia de link).
+- Link "Artigos" no menu e "Ler os artigos" embaixo dos guias na página inicial.
+- Links de convite e de nova senha do painel são levados da página inicial para `/admin/`.
+- Testes da área de artigos (com artigos de exemplo em `tests/fixtures/artigos`) e de acessibilidade das novas páginas.
+
+### Alterado
+- `netlify.toml`: build gera os artigos; `/scripts/*` e `/conteudo/*` não ficam públicos; `/admin/` não entra no Google nem em cache.
+- CI e Lighthouse geram os artigos antes de testar.
+
 ## [1.8.0] - 2026-12-23
 
 ### Adicionado

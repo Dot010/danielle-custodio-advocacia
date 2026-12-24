@@ -1,0 +1,71 @@
+# Painel de artigos (Decap CMS) — https://daniellecustodio.com.br/admin/
+# A Dra. Danielle entra com e-mail e senha (Netlify Identity) e o painel salva
+# cada artigo como um arquivo em conteudo/artigos/ no GitHub. A Netlify publica sozinha.
+
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    create: "artigo: novo \"{{slug}}\""
+    update: "artigo: atualiza \"{{slug}}\""
+    delete: "artigo: remove \"{{slug}}\""
+    uploadMedia: "artigo: envia imagem {{path}}"
+    deleteMedia: "artigo: remove imagem {{path}}"
+
+locale: pt
+site_url: https://daniellecustodio.com.br
+display_url: https://daniellecustodio.com.br
+logo_url: /assets/img/logo.png
+
+media_folder: assets/img/artigos
+public_folder: /assets/img/artigos
+
+collections:
+  - name: artigos
+    label: Artigos
+    label_singular: Artigo
+    description: Escreva, revise e publique artigos. Depois de publicar, o site atualiza em cerca de 1 minuto.
+    folder: conteudo/artigos
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{titulo}} · {{data | date('DD/MM/YYYY')}}"
+    sortable_fields: [data, titulo]
+    preview_path: "artigos/{{slug}}"
+    fields:
+      - label: Título
+        name: titulo
+        widget: string
+        hint: Aparece no topo do artigo e no Google.
+      - label: Data de publicação
+        name: data
+        widget: datetime
+        date_format: DD/MM/YYYY
+        time_format: HH:mm
+      - label: Resumo
+        name: resumo
+        widget: text
+        hint: Uma ou duas frases. Aparece na lista de artigos e no resultado do Google (até 160 caracteres).
+        pattern: ['^[\s\S]{0,200}$', "Use no máximo 200 caracteres."]
+      - label: Imagem de capa (opcional)
+        name: capa
+        widget: image
+        required: false
+        choose_url: false
+      - label: Descrição da imagem (opcional)
+        name: capa_alt
+        widget: string
+        required: false
+        hint: "Descreva a imagem para quem usa leitor de tela. Ex.: Controle de videogame sobre a mesa."
+      - label: Texto
+        name: body
+        widget: markdown
+        buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
+        editor_components: [image]
+        modes: [rich_text]
+      - label: Rascunho
+        name: rascunho
+        widget: boolean
+        default: false
+        required: false
+        hint: Ligado = o artigo fica salvo, mas não aparece no site.

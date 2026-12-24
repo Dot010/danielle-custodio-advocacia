@@ -363,3 +363,7 @@ footer .direitos a { color: inherit; }
 /* Aviso de análise individual perto dos botões de WhatsApp */
 .nota-caso { display: block; margin: -6px 0 0; font-size: 13px; color: var(--texto-suave-claro); }
 .canal .val .selo { width: 17px; height: 17px; vertical-align: -2px; margin-left: 4px; }
+/* Link para a área de artigos, embaixo dos guias */
+.mais-artigos { margin-top: 22px; }
+.mais-artigos a { font-family: var(--pixel); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--fundo); text-decoration: underline; text-decoration-color: var(--ambar); text-underline-offset: 6px; }
+.mais-artigos a:hover { color: var(--ambar-escuro); }

@@ -1,11 +1,12 @@
 {
   "name": "danielle-custodio-advocacia",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "private": true,
   "description": "Site institucional de Danielle Custodio Advocacia",
   "scripts": {
-    "dev": "serve . -l 3000",
-    "validar": "html-validate *.html",
+    "dev": "node scripts/gerar-artigos.mjs && serve . -l 3000",
+    "artigos": "node scripts/gerar-artigos.mjs",
+    "validar": "node scripts/gerar-artigos.mjs && html-validate *.html artigos/*.html",
     "lighthouse": "lhci autorun",
     "test": "playwright test"
   },

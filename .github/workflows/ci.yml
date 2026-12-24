@@ -49,6 +49,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Gera a área de artigos
+        run: npm run artigos
       - name: Mede velocidade, acessibilidade, boas práticas e SEO
         run: npx lhci autorun
       - uses: actions/upload-artifact@v4

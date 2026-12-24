@@ -1,7 +1,13 @@
-# Site estático: sem build, publica a raiz do repositório.
+# Site estático. O único passo de build gera a área de artigos
+# (conteudo/artigos/*.md -> artigos/*.html e sitemap.xml) e não usa bibliotecas.
 [build]
   publish = "."
-  command = ""
+  command = "node scripts/gerar-artigos.mjs"
+
+# O build não precisa das ferramentas de teste: não instala nada (mais rápido).
+[build.environment]
+  NODE_VERSION = "22"
+  NPM_FLAGS = "--omit=dev"
 
 [[headers]]
   for = "/*"
@@ -35,3 +41,22 @@
   to = "/404"
   status = 404
   force = true
+
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/conteudo/*"
+  to = "/404"
+  status = 404
+  force = true
+
+# O painel não deve ser guardado em cache: sempre a configuração mais nova.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+    X-Robots-Tag = "noindex"

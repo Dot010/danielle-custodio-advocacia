@@ -10,7 +10,9 @@ module.exports = defineConfig({
     { name: "celular", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: "npx serve . -l 3000",
+    // Gera os artigos de exemplo (tests/fixtures/artigos) sem mexer no sitemap.xml.
+    command: "node scripts/gerar-artigos.mjs && npx serve . -l 3000",
+    env: { ARTIGOS_DIR: "tests/fixtures/artigos", SEM_SITEMAP: "1" },
     cwd: __dirname,
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,

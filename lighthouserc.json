@@ -6,7 +6,8 @@
         "http://localhost/index.html",
         "http://localhost/politica-de-privacidade.html",
         "http://localhost/fui-banido.html",
-        "http://localhost/criador-de-conteudo.html"
+        "http://localhost/criador-de-conteudo.html",
+        "http://localhost/artigos/index.html"
       ],
       "numberOfRuns": 3,
       "settings": {

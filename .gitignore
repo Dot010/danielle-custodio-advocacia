@@ -7,3 +7,6 @@ node_modules/
 test-results/
 playwright-report/
 .lighthouseci/
+
+# Gerado pelo scripts/gerar-artigos.mjs (na Netlify e no npm run artigos).
+/artigos/

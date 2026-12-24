@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel de artigos | Danielle Custodio Advocacia</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <!-- Login da Dra. Danielle (Netlify Identity). -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+  <!-- Painel de edição (Decap CMS). A configuração fica em config.yml, nesta mesma pasta. -->
+  <script src="https://unpkg.com/decap-cms@3.20.0/dist/decap-cms.js"></script>
+  <script>
+    // Mostra a página do artigo com as mesmas fontes e cores do site enquanto ela escreve.
+    CMS.registerPreviewStyle("/assets/css/fontes.css");
+    CMS.registerPreviewStyle("/assets/css/estilo.css");
+    CMS.registerPreviewStyle("/assets/css/artigos.css");
+  </script>
+</body>
+</html>
