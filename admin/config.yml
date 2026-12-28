@@ -28,6 +28,7 @@ collections:
     folder: conteudo/artigos
     create: true
     delete: true
+    identifier_field: titulo
     slug: "{{slug}}"
     summary: "{{titulo}} · {{data | date('DD/MM/YYYY')}}"
     sortable_fields: [data, titulo]
@@ -40,6 +41,7 @@ collections:
       - label: Data de publicação
         name: data
         widget: datetime
+        format: YYYY-MM-DDTHH:mm
         date_format: DD/MM/YYYY
         time_format: HH:mm
       - label: Resumo

@@ -2,6 +2,13 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.9.2] - 2026-12-28
+
+### Corrigido
+- Painel de artigos: a data agora é salva como `2026-12-28T15:26` (antes saía `28/12/2026T15:26` e o gerador ignorava o artigo).
+- Painel de artigos: o nome do arquivo (e o endereço do artigo) agora vem do título (`identifier_field: titulo`).
+- Gerador: entende também datas no formato brasileiro e usa o título como endereço para arquivos criados antes da correção.
+
 ## [1.9.1] - 2026-12-24
 
 ### Adicionado

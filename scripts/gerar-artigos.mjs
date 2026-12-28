@@ -137,6 +137,11 @@ function markdown(md) {
 
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 function data(valor) {
+  // Aceita o formato do painel (2026-12-28T15:26) e o brasileiro (28/12/2026 ou 28/12/2026T15:26).
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})(?:[T ](\d{2}):(\d{2}))?$/.exec(String(valor ?? "").trim());
+  if (m) valor = `${m[3]}-${m[2]}-${m[1]}T${m[4] || "12"}:${m[5] || "00"}:00-03:00`;
+  // Data do painel sem fuso (2026-12-28T15:26): é horário de Brasília.
+  else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(String(valor ?? "").trim())) valor = `${String(valor).trim()}-03:00`;
   const d = new Date(valor);
   if (isNaN(d)) return null;
   // Usa o horário de Brasília para não "voltar um dia" em publicações à noite.
@@ -217,7 +222,11 @@ function carregarArtigos() {
   for (const arquivo of readdirSync(ENTRADA).filter((f) => f.endsWith(".md")).sort()) {
     const { dados, corpo } = lerArquivo(readFileSync(join(ENTRADA, arquivo), "utf8"));
     if (dados.rascunho === true) continue;
-    const slug = basename(arquivo, ".md").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
+    const limpar = (t) => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
+    let slug = limpar(basename(arquivo, ".md"));
+    // Arquivos criados antes da correção do painel têm nome gigante ("map-..."): usa o título.
+    if ((slug.startsWith("map-") || slug.length > 90) && dados.titulo) slug = limpar(dados.titulo).slice(0, 80).replace(/-+$/, "");
+    while (artigos.some((a) => a.slug === slug)) slug += "-2";
     const d = data(dados.data);
     if (!slug || !dados.titulo || !d) {
       console.warn(`Ignorado (falta título ou data): ${arquivo}`);
