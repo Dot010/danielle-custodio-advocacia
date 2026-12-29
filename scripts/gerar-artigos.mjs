@@ -283,10 +283,13 @@ function paginaLista(artigos) {
   const itens = artigos.length
     ? `<ul class="lista-artigos">
 ${artigos.map((a) => `        <li class="cartao-artigo">
+          <div class="cartao-capa">${a.capa ? `<img src="${esc(a.capa)}" alt="" loading="lazy" decoding="async">` : `<span aria-hidden="true">DC</span>`}</div>
+          <div class="cartao-texto">
           <time datetime="${a.data.iso}">${a.data.extenso}</time>
           <h2><a href="/artigos/${a.slug}">${esc(a.titulo)}</a></h2>
           <p>${esc(a.resumo)}</p>
           <span class="ler" aria-hidden="true">Ler artigo →</span>
+          </div>
         </li>`).join("\n")}
       </ul>`
     : `<p class="sem-artigos">Os primeiros artigos chegam em breve.</p>`;
@@ -299,7 +302,7 @@ ${artigos.map((a) => `        <li class="cartao-artigo">
       <div class="sec-head">
         <span class="kicker">Artigos</span>
         <h1>Direito digital, explicado com clareza</h1>
-        <p>Textos da Dra. Danielle Custodio sobre os temas que mais aparecem no atendimento.</p>
+        <p>Artigos sobre direito digital e direito gamer escritos pela Dra. Danielle Custodio.</p>
       </div>
       ${itens}
     </div>

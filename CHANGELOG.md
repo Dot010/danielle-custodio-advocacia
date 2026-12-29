@@ -2,6 +2,12 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.10.0] - 2026-12-29
+
+### Alterado
+- Lista de artigos: cada cartão mostra a foto de capa em cima (sem capa, aparece um bloco com as iniciais DC).
+- Texto abaixo do título da lista: "Artigos sobre direito digital e direito gamer escritos pela Dra. Danielle Custodio."
+
 ## [1.9.2] - 2026-12-28
 
 ### Corrigido

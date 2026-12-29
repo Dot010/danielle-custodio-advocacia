@@ -4,7 +4,12 @@
 
 /* Lista */
 .lista-artigos { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
-.cartao-artigo { position: relative; display: grid; gap: 10px; align-content: start; background: var(--papel); border: 1px solid var(--creme-2); border-radius: var(--radius-cartao); padding: 26px; transition: transform .15s, border-color .15s; }
+.cartao-artigo { position: relative; display: grid; align-content: start; background: var(--papel); border: 1px solid var(--creme-2); border-radius: var(--radius-cartao); overflow: hidden; transition: transform .15s, border-color .15s; }
+.cartao-capa { aspect-ratio: 16 / 10; background: var(--fundo); display: grid; place-items: center; overflow: hidden; }
+.cartao-capa img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.cartao-artigo:hover .cartao-capa img { transform: scale(1.04); }
+.cartao-capa span { font-family: var(--pixel); font-size: 34px; letter-spacing: .1em; color: var(--ambar); }
+.cartao-texto { display: grid; gap: 10px; padding: 22px 24px 24px; }
 .cartao-artigo:hover, .cartao-artigo:focus-within { transform: translateY(-3px); border-color: var(--ambar); }
 .cartao-artigo time { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ambar-escuro); }
 .cartao-artigo h2 { font-size: 22px; line-height: 1.25; }
@@ -13,7 +18,7 @@
 .cartao-artigo h2 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .cartao-artigo h2 a:focus-visible { outline: none; }
 .cartao-artigo:focus-within { outline: 3px solid var(--ambar); outline-offset: 3px; }
-.cartao-artigo p { color: var(--texto-suave-claro); font-size: 15px; }
+.cartao-artigo p { color: var(--texto-suave-claro); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .cartao-artigo .ler { font-family: var(--pixel); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fundo); }
 .sem-artigos { margin-top: 32px; color: var(--texto-suave-claro); }
 
