@@ -65,6 +65,12 @@ collections:
         buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list]
         editor_components: [image]
         modes: [rich_text]
+      - label: Publicado originalmente em (opcional)
+        name: origem
+        widget: string
+        required: false
+        hint: "Se o artigo saiu antes em outro site, cole o link (ex.: https://www.migalhas.com.br/...). Aparece no fim do artigo."
+        pattern: ['^(https?://.*)?$', "Cole o link completo, começando com https://"]
       - label: Rascunho
         name: rascunho
         widget: boolean

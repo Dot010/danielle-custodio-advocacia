@@ -86,3 +86,11 @@ test("página inicial leva aos artigos, também no celular", async ({ page }) =>
   await expect(secao.locator(".cartao-artigo")).toHaveCount(1);
   await expect(secao.getByRole("link", { name: "Exemplo: minha conta foi banida, e agora?" })).toHaveAttribute("href", "/artigos/exemplo-conta-banida");
 });
+
+test("artigo mostra a caixa da autora", async ({ page }) => {
+  await page.goto("/artigos/exemplo-conta-banida");
+  const autora = page.getByRole("complementary", { name: "Sobre a autora" });
+  await expect(autora).toContainText("Danielle Custodio");
+  await expect(autora).toContainText("OAB/RS");
+  await expect(autora).not.toContainText(/especialista/i);
+});

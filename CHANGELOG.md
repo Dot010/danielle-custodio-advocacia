@@ -2,6 +2,12 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.12.0] - 2026-12-29
+
+### Adicionado
+- Página do artigo: caixa "Sobre a autora" (foto, nome, OAB e áreas) antes da chamada de contato.
+- Painel: campo opcional "Publicado originalmente em", que mostra o link de origem no fim do artigo.
+
 ## [1.11.0] - 2026-12-29
 
 ### Adicionado

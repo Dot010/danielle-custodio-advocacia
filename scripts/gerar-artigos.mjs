@@ -233,7 +233,8 @@ function carregarArtigos() {
       continue;
     }
     const resumo = (dados.resumo || corpo.replace(/[#*_>`\[\]!()-]/g, "").replace(/\s+/g, " ").trim()).slice(0, 220);
-    artigos.push({ slug, titulo: dados.titulo, resumo, capa: dados.capa || "", capaAlt: dados.capa_alt || "", data: d, html: markdown(corpo) });
+    const origem = /^https?:\/\//i.test(String(dados.origem || "").trim()) ? String(dados.origem).trim() : "";
+    artigos.push({ slug, titulo: dados.titulo, resumo, capa: dados.capa || "", capaAlt: dados.capa_alt || "", origem, data: d, html: markdown(corpo) });
   }
   return artigos.sort((a, b) => b.data.completo.localeCompare(a.data.completo));
 }
@@ -270,6 +271,14 @@ function paginaArtigo(a) {
       <div class="artigo-corpo">
 ${a.html}
       </div>
+${a.origem ? `      <p class="artigo-origem">Publicado originalmente em <a href="${esc(a.origem)}" target="_blank" rel="noopener">${esc(dominio(a.origem))}</a>.</p>\n` : ""}      <aside class="artigo-autora" aria-label="Sobre a autora">
+        <img src="/assets/img/sobre-retrato.webp" alt="" width="80" height="80" loading="lazy">
+        <div>
+          <span class="kicker">Sobre a autora</span>
+          <strong>Danielle Custodio</strong>
+          <p>Advogada · OAB/RS&nbsp;136.865 · Direito Digital e Direito Gamer</p>
+        </div>
+      </aside>
       <aside class="artigo-contato" aria-label="Contato">
         <p><strong>Este conteúdo é informativo e não substitui uma consulta.</strong> Cada caso é analisado individualmente.</p>
         <a class="btn" href="${esc(WHATSAPP)}" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
@@ -277,6 +286,10 @@ ${a.html}
     </div>
   </article>`,
   });
+}
+
+function dominio(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; }
 }
 
 function cartao(a, h = "h2") {

@@ -51,6 +51,14 @@
 .artigo-corpo pre { overflow-x: auto; background: var(--creme); padding: 16px; border-radius: 8px; }
 .artigo-corpo hr { border: 0; border-top: 1px solid var(--creme-2); width: 100%; }
 
-.artigo-contato { margin-top: 48px; display: grid; gap: 16px; justify-items: start; background: var(--fundo); color: var(--creme); border-radius: var(--radius-cartao); padding: 28px; }
+.artigo-origem { margin-top: 32px; font-size: 14px; color: var(--texto-suave-claro); }
+.artigo-origem a { color: inherit; }
+.artigo-autora { margin-top: 40px; display: flex; align-items: center; gap: 20px; background: var(--papel); border: 1px solid var(--creme-2); border-radius: var(--radius-cartao); padding: 22px 24px; }
+.artigo-autora img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; flex: none; }
+.artigo-autora div { display: grid; gap: 4px; }
+.artigo-autora strong { font-family: var(--serifa); font-size: 20px; font-weight: 400; }
+.artigo-autora p { color: var(--texto-suave-claro); font-size: 15px; margin: 0; }
+.artigo-contato { margin-top: 24px; display: grid; gap: 16px; justify-items: start; background: var(--fundo); color: var(--creme); border-radius: var(--radius-cartao); padding: 28px; }
 .artigo-contato p { color: var(--texto-suave); font-size: 15px; }
 .artigo-contato strong { color: var(--creme); }
+@media (max-width: 600px) { .artigo-autora { gap: 16px; padding: 18px; } .artigo-autora img { width: 64px; height: 64px; } }
