@@ -2,6 +2,11 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.10.1] - 2026-12-29
+
+### Alterado
+- Página do artigo: a foto de capa tem altura limitada (300 px no computador, 240 px no celular), e menos espaço no topo, para o texto começar na primeira tela.
+
 ## [1.10.0] - 2026-12-29
 
 ### Alterado
