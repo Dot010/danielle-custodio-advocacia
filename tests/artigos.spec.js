@@ -81,5 +81,8 @@ test("painel tem configuração e não aparece no Google", async ({ page, reques
 
 test("página inicial leva aos artigos, também no celular", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#guias").getByRole("link", { name: /Ler os artigos/ })).toHaveAttribute("href", "/artigos/");
+  const secao = page.locator("#artigos-recentes");
+  await expect(secao.getByRole("link", { name: /Ver todos os artigos/ })).toHaveAttribute("href", "/artigos/");
+  await expect(secao.locator(".cartao-artigo")).toHaveCount(1);
+  await expect(secao.getByRole("link", { name: "Exemplo: minha conta foi banida, e agora?" })).toHaveAttribute("href", "/artigos/exemplo-conta-banida");
 });

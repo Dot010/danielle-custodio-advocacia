@@ -2,6 +2,14 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.11.0] - 2026-12-29
+
+### Adicionado
+- Página inicial: seção "Direito digital, explicado com clareza" (#artigos-recentes) com os 3 artigos mais novos em cartões com foto e o link "Ver todos os artigos". O build preenche a seção entre os marcadores `<!-- artigos-recentes -->` e `<!-- /artigos-recentes -->`.
+
+### Alterado
+- O link "Ler os artigos da Dra. Danielle" da seção de guias saiu: a nova seção faz esse papel.
+
 ## [1.10.1] - 2026-12-29
 
 ### Alterado

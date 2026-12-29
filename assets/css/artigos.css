@@ -2,7 +2,11 @@
 
 .artigos h1, .artigo-topo h1 { font-size: clamp(30px, 4vw, 44px); }
 
-/* Lista */
+/* Lista (também usada na página inicial, em #artigos-recentes) */
+#artigos-recentes .sec-head.linha { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; }
+#artigos-recentes .sec-head.linha > div { display: grid; gap: 12px; max-width: 640px; }
+#artigos-recentes .mais-artigos { margin: 0; }
+#artigos-recentes .lista-artigos { margin-top: 0; }
 .lista-artigos { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
 .cartao-artigo { position: relative; display: grid; align-content: start; background: var(--papel); border: 1px solid var(--creme-2); border-radius: var(--radius-cartao); overflow: hidden; transition: transform .15s, border-color .15s; }
 .cartao-capa { aspect-ratio: 16 / 10; background: var(--fundo); display: grid; place-items: center; overflow: hidden; }
@@ -12,11 +16,11 @@
 .cartao-texto { display: grid; gap: 10px; padding: 22px 24px 24px; }
 .cartao-artigo:hover, .cartao-artigo:focus-within { transform: translateY(-3px); border-color: var(--ambar); }
 .cartao-artigo time { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ambar-escuro); }
-.cartao-artigo h2 { font-size: 22px; line-height: 1.25; }
-.cartao-artigo h2 a { color: inherit; text-decoration: none; }
+.cartao-artigo h2, .cartao-artigo h3 { font-size: 22px; line-height: 1.25; }
+.cartao-artigo :is(h2, h3) a { color: inherit; text-decoration: none; }
 /* O cartão inteiro é clicável, mas só o título é o link (bom para leitor de tela). */
-.cartao-artigo h2 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.cartao-artigo h2 a:focus-visible { outline: none; }
+.cartao-artigo :is(h2, h3) a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.cartao-artigo :is(h2, h3) a:focus-visible { outline: none; }
 .cartao-artigo:focus-within { outline: 3px solid var(--ambar); outline-offset: 3px; }
 .cartao-artigo p { color: var(--texto-suave-claro); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .cartao-artigo .ler { font-family: var(--pixel); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--fundo); }

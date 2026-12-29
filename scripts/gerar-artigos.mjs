@@ -279,18 +279,22 @@ ${a.html}
   });
 }
 
-function paginaLista(artigos) {
-  const itens = artigos.length
-    ? `<ul class="lista-artigos">
-${artigos.map((a) => `        <li class="cartao-artigo">
+function cartao(a, h = "h2") {
+  return `        <li class="cartao-artigo">
           <div class="cartao-capa">${a.capa ? `<img src="${esc(a.capa)}" alt="" loading="lazy" decoding="async">` : `<span aria-hidden="true">DC</span>`}</div>
           <div class="cartao-texto">
           <time datetime="${a.data.iso}">${a.data.extenso}</time>
-          <h2><a href="/artigos/${a.slug}">${esc(a.titulo)}</a></h2>
+          <${h}><a href="/artigos/${a.slug}">${esc(a.titulo)}</a></${h}>
           <p>${esc(a.resumo)}</p>
           <span class="ler" aria-hidden="true">Ler artigo →</span>
           </div>
-        </li>`).join("\n")}
+        </li>`;
+}
+
+function paginaLista(artigos) {
+  const itens = artigos.length
+    ? `<ul class="lista-artigos">
+${artigos.map((a) => cartao(a)).join("\n")}
       </ul>`
     : `<p class="sem-artigos">Os primeiros artigos chegam em breve.</p>`;
   return pagina({
@@ -328,4 +332,18 @@ mkdirSync(SAIDA, { recursive: true });
 writeFileSync(join(SAIDA, "index.html"), paginaLista(artigos));
 for (const a of artigos) writeFileSync(join(SAIDA, `${a.slug}.html`), paginaArtigo(a));
 if (process.env.SEM_SITEMAP !== "1") writeFileSync(join(RAIZ, "sitemap.xml"), sitemap(artigos));
+
+// Página inicial: os 3 artigos mais novos entre os marcadores <!-- artigos-recentes --> e <!-- /artigos-recentes -->.
+const INICIAL = join(RAIZ, "index.html");
+if (existsSync(INICIAL)) {
+  const html = readFileSync(INICIAL, "utf8");
+  const marca = /(<!-- artigos-recentes[^>]*-->)[\s\S]*?(\n\s*<!-- \/artigos-recentes -->)/;
+  if (marca.test(html)) {
+    const recentes = artigos.slice(0, 3);
+    const bloco = recentes.length
+      ? `\n      <ul class="lista-artigos">\n${recentes.map((a) => cartao(a, "h3")).join("\n")}\n      </ul>`
+      : `\n      <p class="sem-artigos">Os primeiros artigos chegam em breve.</p>`;
+    writeFileSync(INICIAL, html.replace(marca, (_, a, b) => a + bloco + b));
+  }
+}
 console.log(`Artigos gerados: ${artigos.length}`);
