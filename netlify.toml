@@ -22,6 +22,12 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
+# CSS muda com frequência: o navegador confere se há versão nova a cada visita (rápido, usa ETag).
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
 # O guia em PDF pode ser atualizado: guarda por só 1 hora e baixa como arquivo.
 [[headers]]
   for = "/assets/docs/*"

@@ -2,6 +2,11 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.12.1] - 2026-12-29
+
+### Corrigido
+- Estilos novos não apareciam por causa do cache de 7 dias: `/assets/css/*` agora é revalidado a cada visita, e o `artigos.css` ganhou `?v=1.12.1` para quem já tinha a versão antiga guardada. Ao mudar o CSS dos artigos, aumente esse número.
+
 ## [1.12.0] - 2026-12-29
 
 ### Adicionado
