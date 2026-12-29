@@ -2,6 +2,12 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.13.0] - 2026-12-29
+
+### Alterado
+- Lista de artigos: o mais recente aparece em destaque (foto à esquerda, texto à direita, linha inteira). Na página inicial, o destaque só acontece quando há um único artigo.
+- Menos espaço entre o título da seção e os cartões.
+
 ## [1.12.1] - 2026-12-29
 
 ### Corrigido

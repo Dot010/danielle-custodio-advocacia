@@ -180,7 +180,7 @@ function pagina({ titulo, descricao, caminho, tipo = "website", imagem, conteudo
 <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fontes.css">
 <link rel="stylesheet" href="/assets/css/estilo.css">
-<link rel="stylesheet" href="/assets/css/artigos.css?v=1.12.1">
+<link rel="stylesheet" href="/assets/css/artigos.css?v=1.13.0">
 ${extraHead}</head>
 <body>
 
