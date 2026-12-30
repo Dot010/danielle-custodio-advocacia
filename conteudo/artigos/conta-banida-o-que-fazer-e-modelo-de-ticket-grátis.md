@@ -5,9 +5,22 @@ resumo: Teve a conta banida? Copie o modelo de ticket grátis, preencha com suas
   provas e envie ao suporte oficial da plataforma para pedir a revisão do
   banimento.
 capa: /assets/img/artigos/banidoo.png
-capa_alt: Para dúvidas, acesse https://daniellecustodio.com.br/fui-banido
+capa_alt: ""
 rascunho: false
 ---
+
+
+## Conta banida: o que fazer primeiro
+
+Salve tudo antes de escrever, porque você pode perder o acesso a parte dessas informações.
+
+* Print do aviso de banimento, com data e hora
+* E-mails e respostas da plataforma
+* Nome de usuário, ID da conta e e-mail cadastrado
+* Comprovantes de compras: skins, passes, moedas, assinaturas
+* Números de protocolo dos tickets anteriores
+* Registros de acesso estranho, se você suspeita de invasão
+
 ## Modelo de ticket grátis para contestar banimento
 
 Troque o que está entre colchetes e apague o que não se aplica ao seu caso. Escreva só o que for verdade.
@@ -31,6 +44,38 @@ Por isso, solicito:
 5. o número de protocolo desta solicitação.
 
 Atenciosamente,
+
 \[nome completo]
+
 \[e-mail de contato]
+
 \[data]
+
+## Como recorrer de um ban sem enfraquecer o pedido
+
+* **Mentir ou omitir.**
+
+   A plataforma pode ter registros da conta, e a contradição pesa contra você.
+* **Xingar ou ameaçar o suporte.**
+
+   O ticket pode virar prova. Escreva como se um juiz fosse ler.
+* **Abrir vários tickets iguais.**
+
+   Prefira um pedido completo e guarde o protocolo.
+* **Pagar quem promete desbanir.**
+
+   Desconfie de quem pede senha ou garante resultado.
+* **Mandar documentos fora do canal oficial.**
+
+   Confira o endereço do site antes de enviar seus dados.
+
+## O suporte negou o ticket. E agora?
+
+1. Guarde a resposta e o número de protocolo.
+2. Se a resposta for genérica, peça de novo o motivo específico.
+3. Registre reclamação no Procon ou no consumidor.gov.br, se a empresa estiver cadastrada.
+4. Se o problema continuar, procure orientação jurídica com as provas organizadas.
+
+
+
+Ficou com dúvidas? Acesse www.daniellecustodio.com.br/fui-banido.
