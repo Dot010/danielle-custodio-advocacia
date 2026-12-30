@@ -4,7 +4,7 @@ data: 2026-12-30T10:00
 resumo: Teve a conta banida? Copie o modelo de ticket grátis, preencha com suas
   provas e envie ao suporte oficial da plataforma para pedir a revisão do
   banimento.
-capa: /assets/img/artigos/banido.png
+capa: /assets/img/artigos/banidoo.png
 capa_alt: Para dúvidas, acesse https://daniellecustodio.com.br/fui-banido
 rascunho: false
 ---
