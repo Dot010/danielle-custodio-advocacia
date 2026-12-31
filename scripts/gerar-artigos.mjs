@@ -92,7 +92,7 @@ function inline(texto) {
   return s.replace(/\u0000(\d+)\u0000/g, (_, n) => guardados[+n]);
 }
 
-// Vídeo do YouTube ou do Vimeo colado no painel (bloco "Vídeo"). Usa o modo sem cookies do YouTube.
+// Vídeo colado no painel (bloco "Vídeo"). YouTube no modo sem cookies; Instagram e TikTok só depois do clique.
 function video(url) {
   let m, src = "", vertical = false;
   if ((m = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/))) {
@@ -100,6 +100,18 @@ function video(url) {
     vertical = /\/shorts\//.test(url);
   } else if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/))) {
     src = `https://player.vimeo.com/video/${m[1]}?dnt=1`;
+  }
+  // Instagram e TikTok: só carregam depois do clique (antes disso, nenhum cookie dessas plataformas).
+  let rede = "", social = "";
+  if ((m = url.match(/instagram\.com\/(?:[\w.]+\/)?(p|reels?|tv)\/([\w-]+)/))) {
+    rede = "Instagram";
+    social = `https://www.instagram.com/${m[1].startsWith("reel") ? "reel" : "p"}/${m[2]}/embed/`;
+  } else if ((m = url.match(/tiktok\.com\/(?:@[\w.-]+\/video|embed(?:\/v2)?|player\/v1)\/(\d+)/))) {
+    rede = "TikTok";
+    social = `https://www.tiktok.com/player/v1/${m[1]}`;
+  }
+  if (social) {
+    return `<figure class="video vertical social ${rede.toLowerCase()}" data-src="${esc(social)}"><button type="button" class="video-play" data-titulo="Vídeo do ${rede}"><span class="video-play-titulo">Assistir no ${rede}</span><span class="video-play-aviso">Ao clicar, o vídeo é carregado do ${rede}, que pode usar cookies.</span></button><a class="video-link" href="${esc(urlSegura(url))}" target="_blank" rel="noopener">Abrir no ${rede}</a></figure>`;
   }
   if (!src) return `<p><a href="${esc(urlSegura(url))}" target="_blank" rel="noopener">Assistir ao vídeo</a></p>`;
   return `<figure class="video${vertical ? " vertical" : ""}"><iframe src="${esc(src)}" title="Vídeo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>`;
@@ -181,7 +193,7 @@ function pagina({ titulo, descricao, caminho, tipo = "website", imagem, conteudo
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.instagram.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
 <meta name="theme-color" content="#1a110c">
@@ -201,7 +213,7 @@ function pagina({ titulo, descricao, caminho, tipo = "website", imagem, conteudo
 <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fontes.css">
 <link rel="stylesheet" href="/assets/css/estilo.css">
-<link rel="stylesheet" href="/assets/css/artigos.css?v=1.14.0">
+<link rel="stylesheet" href="/assets/css/artigos.css?v=1.15.0">
 ${extraHead}</head>
 <body>
 
@@ -230,6 +242,18 @@ ${conteudo}
   </div>
 </footer>
 
+<script>
+document.addEventListener("click", function (e) {
+  var b = e.target.closest && e.target.closest(".video-play");
+  if (!b) return;
+  var f = b.parentNode, i = document.createElement("iframe");
+  i.src = f.getAttribute("data-src");
+  i.title = b.getAttribute("data-titulo");
+  i.allow = "encrypted-media; fullscreen; picture-in-picture";
+  i.setAttribute("allowfullscreen", "");
+  f.replaceChildren(i);
+});
+</script>
 </body>
 </html>
 `;

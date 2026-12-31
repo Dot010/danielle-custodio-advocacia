@@ -18,25 +18,31 @@
     CMS.registerPreviewStyle("/assets/css/estilo.css");
     CMS.registerPreviewStyle("/assets/css/artigos.css");
 
-    // Bloco "Vídeo do YouTube": cola o link e o vídeo aparece no artigo (YouTube, Shorts ou Vimeo).
+    // Bloco "Vídeo": cola o link e o vídeo aparece no artigo (YouTube, Shorts, Vimeo, Instagram ou TikTok).
     function idDoVideo(url) {
       var m = String(url || "").match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
       if (m) return "https://www.youtube-nocookie.com/embed/" + m[1];
       m = String(url || "").match(/vimeo\.com\/(?:video\/)?(\d+)/);
-      return m ? "https://player.vimeo.com/video/" + m[1] + "?dnt=1" : "";
+      if (m) return "https://player.vimeo.com/video/" + m[1] + "?dnt=1";
+      if (/instagram\.com\/(?:[\w.]+\/)?(p|reels?|tv)\/[\w-]+/.test(url)) return "instagram";
+      if (/tiktok\.com\/(?:@[\w.-]+\/video|embed(?:\/v2)?|player\/v1)\/\d+/.test(url)) return "tiktok";
+      return "";
     }
     CMS.registerEditorComponent({
       id: "video",
-      label: "Vídeo do YouTube",
-      fields: [{ name: "url", label: "Link do vídeo (YouTube ou Vimeo)", widget: "string" }],
+      label: "Vídeo (YouTube, Instagram ou TikTok)",
+      fields: [{ name: "url", label: "Link do vídeo (YouTube, Instagram, TikTok ou Vimeo)", widget: "string" }],
       pattern: /^::video (\S+)$/m,
       fromBlock: function (m) { return { url: m[1] }; },
       toBlock: function (d) { return "::video " + (d.url || "").trim(); },
       toPreview: function (d) {
         var src = idDoVideo(d.url);
+        if (src === "instagram" || src === "tiktok") {
+          return "<p><strong>Vídeo do " + (src === "instagram" ? "Instagram" : "TikTok") + "</strong>: aparece no artigo publicado, com um botão para assistir.</p>";
+        }
         return src
           ? '<figure class="video"><iframe src="' + src + '" title="Vídeo" allowfullscreen></iframe></figure>'
-          : "<p>Cole um link do YouTube ou do Vimeo.</p>";
+          : "<p>Cole o link completo de um vídeo do YouTube, Instagram, TikTok ou Vimeo.</p>";
       }
     });
   </script>

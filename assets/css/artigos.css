@@ -61,6 +61,14 @@
 .artigo-corpo .video { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #1a120d; }
 .artigo-corpo .video.vertical { aspect-ratio: 9 / 16; max-width: 360px; justify-self: center; width: 100%; }
 .artigo-corpo .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.artigo-corpo .video.instagram { aspect-ratio: 9 / 18; }
+.artigo-corpo .video-play { position: absolute; inset: 0; width: 100%; border: 0; padding: 24px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; color: #fff1dc; background: #1a120d; font: inherit; }
+.artigo-corpo .video-play::before { content: ""; width: 0; height: 0; border-style: solid; border-width: 14px 0 14px 24px; border-color: transparent transparent transparent #fc5f5c; margin-bottom: 6px; }
+.artigo-corpo .video-play:hover::before, .artigo-corpo .video-play:focus-visible::before { border-left-color: #fda62d; }
+.artigo-corpo .video-play:focus-visible { outline: 3px solid #fda62d; outline-offset: -3px; }
+.artigo-corpo .video-play-titulo { font-weight: 600; font-size: 1.05rem; }
+.artigo-corpo .video-play-aviso { font-size: .82rem; color: #cdb9a5; max-width: 26ch; line-height: 1.4; }
+.artigo-corpo .video-link { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: .82rem; color: #cdb9a5; }
 .artigo-corpo code { font-size: .9em; background: var(--creme); padding: 1px 6px; border-radius: 4px; }
 .artigo-corpo pre { overflow-x: auto; background: var(--creme); padding: 16px; border-radius: 8px; }
 .artigo-corpo hr { border: 0; border-top: 1px solid var(--creme-2); width: 100%; }

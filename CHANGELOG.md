@@ -2,6 +2,15 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.15.0] - 2026-12-31
+
+### Adicionado
+- Painel: o bloco "Vídeo" agora aceita links do Instagram (post ou Reels) e do TikTok, além de YouTube e Vimeo.
+- Vídeos do Instagram e do TikTok aparecem com um botão "Assistir": só carregam depois do clique, então quem só lê o artigo não recebe cookies dessas plataformas.
+
+### Alterado
+- Política de privacidade: explica os vídeos de terceiros nos artigos.
+
 ## [1.14.0] - 2026-12-31
 
 ### Adicionado
