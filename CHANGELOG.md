@@ -2,6 +2,19 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e [SemVer](https://semver.org/lang/pt-BR/).
 
+## [1.14.0] - 2026-12-31
+
+### Adicionado
+- Painel: bloco "Vídeo do YouTube" no texto do artigo. Cola o link do YouTube (vídeo ou Shorts) ou do Vimeo e o vídeo aparece no artigo, no modo sem cookies do YouTube.
+
+### Corrigido
+- Colchetes escapados pelo painel apareciam com barra no artigo (`\[nome completo]`).
+- Resumo quebrado em várias linhas pelo painel era cortado na primeira linha (lista de artigos e Google).
+
+### Segurança
+- Content-Security-Policy nas páginas do site (só carrega arquivos do próprio site; vídeos só do YouTube sem cookies e do Vimeo).
+- HSTS (o navegador sempre usa HTTPS) e Cross-Origin-Opener-Policy.
+
 ## [1.13.0] - 2026-12-29
 
 ### Alterado

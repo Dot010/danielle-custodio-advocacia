@@ -47,6 +47,9 @@ function lerArquivo(texto) {
       const partes = [];
       while (i + 1 < linhas.length && (/^\s+/.test(linhas[i + 1]) || linhas[i + 1] === "")) partes.push(linhas[++i].trim());
       valor = valor.startsWith(">") ? partes.join(" ").replace(/\s+/g, " ").trim() : partes.join("\n").trim();
+    } else if (valor !== "" && !/^["']/.test(valor)) {
+      // Texto simples que o painel quebrou em várias linhas (linhas seguintes com recuo).
+      while (i + 1 < linhas.length && /^\s+\S/.test(linhas[i + 1])) valor += " " + linhas[++i].trim();
     } else if (/^".*"$/.test(valor)) {
       valor = valor.slice(1, -1).replace(/\\"/g, '"').replace(/\\\\/g, "\\");
     } else if (/^'.*'$/.test(valor)) {
@@ -72,6 +75,8 @@ function inline(texto) {
   const guardados = [];
   const guardar = (html) => `\u0000${guardados.push(html) - 1}\u0000`;
   let s = texto;
+  // Caracteres escapados pelo editor do painel (ex.: \[nome\]) aparecem sem a barra.
+  s = s.replace(/\\([\\`*_{}\[\]()#+\-.!|>~<])/g, (_, c) => guardar(esc(c)));
   s = s.replace(/`([^`]+)`/g, (_, c) => guardar(`<code>${esc(c)}</code>`));
   s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (_, alt, src) => guardar(`<img src="${esc(urlSegura(src))}" alt="${esc(alt)}" loading="lazy">`));
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (_, txt, href) => {
@@ -87,12 +92,25 @@ function inline(texto) {
   return s.replace(/\u0000(\d+)\u0000/g, (_, n) => guardados[+n]);
 }
 
+// Vídeo do YouTube ou do Vimeo colado no painel (bloco "Vídeo"). Usa o modo sem cookies do YouTube.
+function video(url) {
+  let m, src = "", vertical = false;
+  if ((m = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/))) {
+    src = `https://www.youtube-nocookie.com/embed/${m[1]}`;
+    vertical = /\/shorts\//.test(url);
+  } else if ((m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/))) {
+    src = `https://player.vimeo.com/video/${m[1]}?dnt=1`;
+  }
+  if (!src) return `<p><a href="${esc(urlSegura(url))}" target="_blank" rel="noopener">Assistir ao vídeo</a></p>`;
+  return `<figure class="video${vertical ? " vertical" : ""}"><iframe src="${esc(src)}" title="Vídeo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></figure>`;
+}
+
 function markdown(md) {
   const linhas = md.replace(/\r\n/g, "\n").split("\n");
   const html = [];
   let i = 0;
   const vazio = (l) => /^\s*$/.test(l);
-  const inicioDeBloco = (l) => /^(#{1,6}\s|>\s?|\s*[-*+]\s|\s*\d+[.)]\s|```|(\*\s*){3,}$|(-\s*){3,}$)/.test(l);
+  const inicioDeBloco = (l) => /^(::video\s|#{1,6}\s|>\s?|\s*[-*+]\s|\s*\d+[.)]\s|```|(\*\s*){3,}$|(-\s*){3,}$)/.test(l);
   while (i < linhas.length) {
     const l = linhas[i];
     if (vazio(l)) { i++; continue; }
@@ -102,6 +120,7 @@ function markdown(md) {
       html.push(`<h${n}>${inline(m[2])}</h${n}>`); i++; continue;
     }
     if (/^((\*\s*){3,}|(-\s*){3,}|(_\s*){3,})$/.test(l.trim())) { html.push("<hr>"); i++; continue; }
+    if ((m = l.trim().match(/^::video\s+(\S+)$/))) { html.push(video(m[1])); i++; continue; }
     if (l.startsWith("```")) {
       const codigo = []; i++;
       while (i < linhas.length && !linhas[i].startsWith("```")) codigo.push(linhas[i++]);
@@ -162,6 +181,7 @@ function pagina({ titulo, descricao, caminho, tipo = "website", imagem, conteudo
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
 <meta name="theme-color" content="#1a110c">
@@ -180,7 +200,7 @@ function pagina({ titulo, descricao, caminho, tipo = "website", imagem, conteudo
 <link rel="preload" href="/assets/fonts/libre-caslon-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fontes.css">
 <link rel="stylesheet" href="/assets/css/estilo.css">
-<link rel="stylesheet" href="/assets/css/artigos.css?v=1.13.0">
+<link rel="stylesheet" href="/assets/css/artigos.css?v=1.14.0">
 ${extraHead}</head>
 <body>
 

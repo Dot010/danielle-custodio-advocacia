@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <script>/* Links de convite e de nova senha do painel de artigos chegam aqui: leva para /admin/. */ if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace("/admin/" + location.hash);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title>Danielle Custodio Advocacia</title>
 <meta name="description" content="Danielle Custodio Advocacia: Direito Digital e Direito Gamer. Contas banidas, golpes digitais, contratos de publicidade, dados pessoais e direitos autorais.">
 <meta name="theme-color" content="#1a110c">
@@ -27,7 +28,7 @@
 <link rel="stylesheet" href="assets/css/fontes.css">
 <link rel="stylesheet" href="assets/css/estilo.css">
 <link rel="stylesheet" href="assets/css/animacoes.css">
-<link rel="stylesheet" href="assets/css/artigos.css?v=1.13.0">
+<link rel="stylesheet" href="assets/css/artigos.css?v=1.14.0">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -254,7 +255,17 @@
         <p class="mais-artigos"><a href="/artigos/">Ver todos os artigos →</a></p>
       </div>
       <!-- artigos-recentes: o build (scripts/gerar-artigos.mjs) preenche aqui com os 3 mais novos -->
-      <p class="sem-artigos">Os primeiros artigos chegam em breve.</p>
+      <ul class="lista-artigos">
+        <li class="cartao-artigo">
+          <div class="cartao-capa"><img src="/assets/img/artigos/banidoo.png" alt="" loading="lazy" decoding="async"></div>
+          <div class="cartao-texto">
+          <time datetime="2026-12-30">30 de dezembro de 2026</time>
+          <h3><a href="/artigos/conta-banida-o-que-fazer-e-modelo-de-ticket-gratis">Conta banida: o que fazer e modelo de ticket grátis</a></h3>
+          <p>Teve a conta banida? Copie o modelo de ticket grátis, preencha com suas provas e envie ao suporte oficial da plataforma para pedir a revisão do banimento.</p>
+          <span class="ler" aria-hidden="true">Ler artigo →</span>
+          </div>
+        </li>
+      </ul>
       <!-- /artigos-recentes -->
     </div>
   </section>
