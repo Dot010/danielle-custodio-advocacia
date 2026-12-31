@@ -187,6 +187,7 @@ function pagina({ titulo, descricao, caminho, tipo = "website", imagem, conteudo
 <meta name="theme-color" content="#1a110c">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="canonical" href="${url}">
 <meta property="og:url" content="${url}">
